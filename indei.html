@@ -1,0 +1,2905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>YaaGo West Africa — Customer Delivery, Shopping & Seller Chat Portal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        yaa: {
+                            bg: '#F8FAFC',
+                            card: '#FFFFFF',
+                            surface: '#F1F5F9',
+                            border: '#E2E8F0',
+                            coral: '#FF4D2D',
+                            coralHover: '#E63E1F',
+                            coralSoft: '#FFF1EE',
+                            indigo: '#1E1B4B',
+                            ink: '#111827',
+                            muted: '#64748B',
+                            emerald: '#059669',
+                            emeraldSoft: '#ECFDF5',
+                            amber: '#D97706'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #E2E8F0;
+            color: #111827;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes livePulseRing {
+            0% {
+                transform: scale(0.85);
+                opacity: 0.85;
+            }
+            70% {
+                transform: scale(1.9);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1.9);
+                opacity: 0;
+            }
+        }
+        .pulse-ring {
+            animation: livePulseRing 2s infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center sm:p-4">
+
+    <!-- Customer-Only Mobile-First Portal Frame -->
+    <div id="portalShell" class="w-full sm:max-w-[440px] h-screen sm:h-[870px] sm:max-h-[93vh] bg-yaa-bg sm:rounded-[36px] sm:border-[3px] sm:border-white shadow-[0_25px_65px_rgba(17,24,39,0.18)] flex flex-col overflow-hidden relative">
+
+        <!-- TOP CUSTOMER PORTAL HEADER -->
+        <header id="portalHeader" class="bg-yaa-card/95 backdrop-blur-md border-b border-yaa-border px-4 pt-3.5 pb-3 shrink-0 z-30 shadow-[0_2px_12px_rgba(15,23,42,0.03)]">
+            <div class="flex items-center justify-between">
+                <!-- Brand Identity -->
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-yaa-coral via-[#FF6547] to-[#E11D48] flex items-center justify-center shadow-md shadow-yaa-coral/25 shrink-0">
+                        <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="YaaGo Logo">
+                            <path d="M5 9.5C7.5 6.5 11.5 5 16 5C21.5 5 26 8.5 27.5 13.5" stroke="white" stroke-opacity="0.35" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="3 3"/>
+                            <path d="M8.5 9.5L15.5 17.5V25.5" stroke="white" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M23.5 9.5L15.5 17.5" stroke="white" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M19.5 9H24V13.5" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="15.5" cy="26.5" r="2" fill="#FDE047"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <h1 class="font-black text-lg tracking-tight text-yaa-indigo leading-none">
+                                Yaa<span class="text-yaa-coral">Go</span>
+                            </h1>
+                            <span id="headerCountryBadge" class="text-[9px] font-extrabold px-1.5 py-0.5 rounded-md bg-yaa-coralSoft text-yaa-coral border border-yaa-coral/20 tracking-wider uppercase">
+                                WEST AFRICA
+                            </span>
+                        </div>
+                        <p id="headerSubtitle" class="text-[11px] text-yaa-muted font-medium mt-0.5">Customer Portal • Food, Shop & Chat</p>
+                    </div>
+                </div>
+
+                <!-- Right Session Status / Quick Seller Chat Trigger -->
+                <div id="headerSessionActions" class="flex items-center gap-1.5">
+                    <button id="headerChatBtn" type="button" onclick="openSellerChat()" class="hidden items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-yaa-indigo text-white text-[10px] font-extrabold shadow-xs hover:bg-yaa-indigo/95 transition relative">
+                        <i class="fa-solid fa-comments text-[#FDE047]"></i>
+                        <span>Chat</span>
+                        <span id="headerChatBadge" class="hidden min-w-[16px] h-4 px-1 rounded-full bg-yaa-coral text-white text-[9px] font-black items-center justify-center">0</span>
+                    </button>
+                    <span id="customerOnlyPill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-yaa-emeraldSoft border border-yaa-emerald/25 text-[10px] font-bold text-yaa-emerald">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-yaa-coral opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-yaa-coral"></span>
+                        </span>
+                        <span>CUSTOMER</span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Authenticated Customer Navigation Bar (Hidden during Login Flow) -->
+            <nav id="customerNavBar" class="hidden grid-cols-5 gap-1 bg-yaa-surface p-1 rounded-2xl border border-yaa-border mt-3" role="tablist">
+                <button id="nav-profile" onclick="switchCustomerWorkspace('profile')" class="py-2 px-1 rounded-xl text-[10px] font-bold flex items-center justify-center gap-1 transition text-yaa-muted hover:text-yaa-indigo">
+                    <i class="fa-solid fa-user-check"></i>
+                    <span>Profile</span>
+                </button>
+                <button id="nav-food" onclick="switchCustomerWorkspace('food')" class="py-2 px-1 rounded-xl text-[10px] font-bold flex items-center justify-center gap-1 transition text-yaa-muted hover:text-yaa-indigo">
+                    <i class="fa-solid fa-bowl-food"></i>
+                    <span>Food</span>
+                </button>
+                <button id="nav-shop" onclick="switchCustomerWorkspace('shop')" class="py-2 px-1 rounded-xl text-[10px] font-bold flex items-center justify-center gap-1 transition text-yaa-muted hover:text-yaa-indigo">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span>Shop</span>
+                </button>
+                <button id="nav-send" onclick="switchCustomerWorkspace('send')" class="py-2 px-1 rounded-xl text-[10px] font-bold flex items-center justify-center gap-1 transition text-yaa-muted hover:text-yaa-indigo">
+                    <i class="fa-solid fa-box-open"></i>
+                    <span>Send</span>
+                </button>
+                <button id="nav-track" onclick="switchCustomerWorkspace('track')" class="py-2 px-1 rounded-xl text-[10px] font-bold flex items-center justify-center gap-1 transition text-yaa-muted hover:text-yaa-indigo relative">
+                    <i class="fa-solid fa-location-crosshairs"></i>
+                    <span>Track</span>
+                    <span id="activeTrackDot" class="hidden w-2 h-2 rounded-full bg-yaa-coral absolute top-1 right-1"></span>
+                </button>
+            </nav>
+        </header>
+
+        <!-- SCROLLABLE WORKSPACE -->
+        <main id="workspaceScroll" class="flex-1 overflow-y-auto no-scrollbar pb-8">
+
+            <!-- ============================================================= -->
+            <!-- STAGE 1: WEST AFRICA LOGIN SERVER FLOW                        -->
+            <!-- ============================================================= -->
+            <section id="stage-login" class="p-4 space-y-4">
+                <!-- Server Status Banner -->
+                <div class="bg-yaa-indigo text-white p-4 rounded-2xl shadow-md relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#FDE047] flex items-center gap-1.5">
+                            <i class="fa-solid fa-shield-halved"></i> YaaGo West Africa Auth Gateway
+                        </span>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-white">16 Countries</span>
+                    </div>
+                    <h2 class="font-extrabold text-base leading-snug">Customer Sign-In & Country Server</h2>
+                    <p class="text-[11px] text-white/80 mt-0.5 leading-relaxed">
+                        Select your West African country, sign in with Google or Phone Number, confirm your profile, then order food, shop stores, chat with sellers, or send/track packages.
+                    </p>
+                </div>
+
+                <!-- Step 1: Select West African Country -->
+                <div class="bg-yaa-card p-4 rounded-2xl border border-yaa-border shadow-xs space-y-3">
+                    <div class="flex items-center justify-between">
+                        <label for="waCountrySelect" class="text-xs font-extrabold text-yaa-indigo flex items-center gap-1.5">
+                            <span class="w-5 h-5 rounded-full bg-yaa-coral text-white text-[10px] font-black flex items-center justify-center">1</span>
+                            <span>Select West African Country</span>
+                        </label>
+                        <span id="selectedCountryCodePill" class="text-[11px] font-extrabold px-2 py-0.5 rounded-lg bg-yaa-surface text-yaa-indigo border border-yaa-border">
+                            🇬🇭 +233
+                        </span>
+                    </div>
+
+                    <select id="waCountrySelect" onchange="handleCountryChange()" class="w-full bg-yaa-bg border border-yaa-border rounded-xl px-3 py-2.5 text-xs font-extrabold text-yaa-indigo focus:outline-none focus:border-yaa-coral cursor-pointer">
+                        <!-- Populated dynamically with all 16 West African countries -->
+                    </select>
+
+                    <!-- Supported MoMo & Payment Services Preview for Selected Country -->
+                    <div class="bg-yaa-bg rounded-xl p-2.5 border border-yaa-border space-y-1.5">
+                        <div class="flex items-center justify-between text-[10px] font-bold text-yaa-muted uppercase tracking-wider">
+                            <span>Supported Local MoMo & Payments</span>
+                            <span id="selectedCountryCurrency" class="text-yaa-indigo font-black">GHS (GH₵)</span>
+                        </div>
+                        <div id="countryPaymentBadges" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Choose Login Method (Google Account or Phone Number) -->
+                <div class="bg-yaa-card p-4 rounded-2xl border border-yaa-border shadow-xs space-y-3">
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-5 h-5 rounded-full bg-yaa-coral text-white text-[10px] font-black flex items-center justify-center">2</span>
+                        <h3 class="text-xs font-extrabold text-yaa-indigo">Choose Sign-In Method</h3>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2 bg-yaa-surface p-1 rounded-xl border border-yaa-border">
+                        <button type="button" id="authTab-google" onclick="switchAuthMethod('google')" class="py-2 px-2.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 bg-white text-yaa-indigo shadow-xs transition">
+                            <i class="fa-brands fa-google text-yaa-coral"></i>
+                            <span>Google Account</span>
+                        </button>
+                        <button type="button" id="authTab-phone" onclick="switchAuthMethod('phone')" class="py-2 px-2.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 text-yaa-muted hover:text-yaa-indigo transition">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                            <span>Phone + OTP</span>
+                        </button>
+                    </div>
+
+                    <!-- Google Sign-In Panel -->
+                    <div id="authPanel-google" class="space-y-2.5 pt-1">
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-yaa-muted mb-1">Customer Full Name</label>
+                            <input id="googleCustomerName" type="text" value="Ama Boateng" placeholder="Enter your full name" class="w-full bg-yaa-bg border border-yaa-border rounded-xl px-3 py-2 text-xs font-bold text-yaa-ink focus:outline-none focus:border-yaa-coral">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-yaa-muted mb-1">Google Email Address</label>
+                            <input id="googleCustomerEmail" type="email" value="ama.boateng@gmail.com" placeholder="you@gmail.com" class="w-full bg-yaa-bg border border-yaa-border rounded-xl px-3 py-2 text-xs font-bold text-yaa-ink focus:outline-none focus:border-yaa-coral">
+                        </div>
+                        <button type="button" onclick="submitGoogleLogin()" class="w-full py-3 rounded-xl bg-yaa-indigo hover:bg-yaa-indigo/95 text-white font-extrabold text-xs shadow-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-google text-[#FDE047]"></i>
+                            <span>Continue with Google</span>
+                        </button>
+                    </div>
+
+                    <!-- Phone Number + OTP Sign-In Panel -->
+                    <div id="authPanel-phone" class="hidden space-y-2.5 pt-1">
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-yaa-muted mb-1">Customer Full Name</label>
+                            <input id="phoneCustomerName" type="text" value="Kofi Mensah" placeholder="Enter your full name" class="w-full bg-yaa-bg border border-yaa-border rounded-xl px-3 py-2 text-xs font-bold text-yaa-ink focus:outline-none focus:border-yaa-coral">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-yaa-muted mb-1">Mobile Number</label>
+                            <div class="flex items-center bg-yaa-bg border border-yaa-border rounded-xl overflow-hidden focus-within:border-yaa-coral">
+                                <span id="phoneDialPrefix" class="px-3 py-2 text-xs font-extrabold text-yaa-indigo bg-yaa-surface border-r border-yaa-border">+233</span>
+                                <input id="phoneLocalInput" type="tel" value="24 555 0198" placeholder="Enter local mobile number" class="flex-1 bg-transparent px-3 py-2 text-xs font-bold text-yaa-ink focus:outline-none">
+                            </div>
+                        </div>
+
+                        <div id="otpSendRow">
+                            <button type="button" onclick="sendLoginOtp()" class="w-full py-2.5 rounded-xl bg-yaa-coral hover:bg-yaa-coralHover text-white font-extrabold text-xs shadow-xs transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-comment-sms"></i>
+                                <span>Send Verification Code (OTP)</span>
+                            </button>
+                        </div>
+
+                        <div id="otpVerifyRow" class="hidden space-y-2 bg-yaa-bg p-3 rounded-xl border border-yaa-coral/30">
+                            <div class="flex items-center justify-between text-[10px]">
+                                <span class="font-bold text-yaa-emerald"><i class="fa-solid fa-check-circle"></i> Code sent! Demo OTP: <strong class="font-mono text-yaa-indigo">4829</strong></span>
+                                <button type="button" onclick="sendLoginOtp()" class="text-yaa-coral font-extrabold hover:underline">Resend</button>
+                            </div>
+                            <input id="otpCodeInput" type="text" maxlength="6" value="4829" placeholder="4-digit code" class="w-full bg-white border border-yaa-border rounded-lg px-3 py-2 text-xs font-black tracking-widest text-center text-yaa-indigo focus:outline-none focus:border-yaa-coral">
+                            <button type="button" onclick="verifyPhoneOtpLogin()" class="w-full py-2.5 rounded-xl bg-yaa-emerald hover:brightness-105 text-white font-extrabold text-xs transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-key"></i>
+                                <span>Verify & Continue</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Confirm Login Info Card (Appears after Google or OTP Sign-In) -->
+                <div id="loginConfirmationCard" class="hidden bg-yaa-card p-4 rounded-2xl border-2 border-yaa-emerald shadow-lg shadow-yaa-emerald/10 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-yaa-emerald bg-yaa-emeraldSoft px-2.5 py-1 rounded-full">
+                            <i class="fa-solid fa-circle-check"></i> Login Verified — Confirm Details
+                        </span>
+                        <button type="button" onclick="resetLoginDraft()" class="text-[11px] font-bold text-yaa-muted hover:text-yaa-coral">Change</button>
+                    </div>
+
+                    <div class="bg-yaa-bg rounded-xl p-3 border border-yaa-border space-y-1.5 text-xs">
+                        <div class="flex justify-between">
+                            <span class="text-yaa-muted font-medium">Customer:</span>
+                            <span id="confirmNameDisplay" class="font-extrabold text-yaa-indigo">—</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-yaa-muted font-medium">Sign-In Method:</span>
+                            <span id="confirmMethodDisplay" class="font-bold text-yaa-ink">—</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-yaa-muted font-medium">Account / Contact:</span>
+                            <span id="confirmContactDisplay" class="font-bold text-yaa-ink">—</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-yaa-muted font-medium">West Africa Server:</span>
+                            <span id="confirmCountryDisplay" class="font-extrabold text-yaa-coral">—</span>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="confirmLoginAndOpenProfile()" class="w-full py-3.5 rounded-xl bg-yaa-coral hover:bg-yaa-coralHover text-white font-extrabold text-xs shadow-md shadow-yaa-coral/25 transition flex items-center justify-center gap-2">
+                        <span>Confirm Login & Go to My Profile</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <div id="loginInlineFeedback" class="hidden text-xs font-bold px-3.5 py-2.5 rounded-xl border"></div>
+            </section>
+
+            <!-- ============================================================= -->
+            <!-- STAGE 2A: CUSTOMER PROFILE & PAYMENT PREFERENCES              -->
+            <!-- ============================================================= -->
+            <section id="view-profile" class="hidden p-4 space-y-4">
+                <!-- Profile Identity Card -->
+                <div class="bg-yaa-card p-4 rounded-2xl border border-yaa-border shadow-xs space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-yaa-indigo text-white flex items-center justify-center font-black text-base shadow-sm" id="profileAvatarInitials">
+                                AB
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-1.5">
+                                    <h2 id="profileNameHeading" class="font-extrabold text-sm text-yaa-indigo">Ama Boateng</h2>
+                                    <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-yaa-emeraldSoft text-yaa-emerald">VERIFIED</span>
+                                </div>
+                                <p id="profileContactSub" class="text-[11px] text-yaa-muted font-medium mt-0.5">ama.boateng@gmail.com</p>
+                                <p id="profileRegionSub" class="text-[10px] font-bold text-yaa-coral mt-0.5">🇬🇭 Ghana • GHS</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="signOutCustomer()" class="px-2.5 py-1.5 rounded-xl bg-yaa-surface hover:bg-red-50 hover:text-red-600 text-yaa-muted text-[11px] font-bold transition">
+                            <i class="fa-solid fa-right-from-bracket mr-1"></i>Sign Out
+                        </button>
+                    </div>
+
+                    <!-- Default Delivery City / Neighborhood -->
+                    <div class="pt-2 border-t border-yaa-border">
+                        <label for="profileDeliveryCity" class="block text-[10px] font-bold uppercase tracking-wider text-yaa-muted mb-1">Default Delivery Hub / Area</label>
+                        <input id="profileDeliveryCity" type="text" onchange="saveProfilePreferences()" value="Osu, Accra" placeholder="Enter neighborhood or city" class="w-full bg-yaa-bg border border-yaa-border rounded-xl px-3 py-2 text-xs font-bold text-yaa-ink focus:outline-none focus:border-yaa-coral">
+                    </div>
+                </div>
+
+                <!-- Payment Method Selection: Cash or West African MoMo / Local Service -->
+                <div class="bg-yaa-card p-4 rounded-2xl border border-yaa-border shadow-xs space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="font-extrabold text-sm text-yaa-indigo">Payment Method (Cash or MoMo)</h3>
+                            <p class="text-[11px] text-yaa-muted">Available for <span id="paymentCountryLabel" class="font-bold text-yaa-indigo">Ghana</span></p>
+                        </div>
+                        <i class="fa-solid fa-wallet text-yaa-coral text-base"></i>
+                    </div>
+
+                    <!-- Cash vs MoMo Mode Toggle -->
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" id="payMode-momo" onclick="selectPaymentMode('momo')" class="p-3 rounded-xl border-2 border-yaa-coral bg-yaa-coralSoft text-left transition">
+                            <div class="flex items-center justify-between mb-1">
+                                <i class="fa-solid fa-mobile-screen-button text-yaa-coral text-sm"></i>
+                                <span class="text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-white text-yaa-coral">Instant</span>
+                            </div>
+                            <p class="text-xs font-extrabold text-yaa-indigo">Pay with MoMo</p>
+                            <p class="text-[10px] text-yaa-muted">Mobile Money / Local Wallet</p>
+                        </button>
+
+                        <button type="button" id="payMode-cash" onclick="selectPaymentMode('cash')" class="p-3 rounded-xl border border-yaa-border bg-yaa-surface text-left transition">
+                            <div class="flex items-center justify-between mb-1">
+                                <i class="fa-solid fa-money-bill-wave text-yaa-emerald text-sm"></i>
+                                <span class="text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-white text-yaa-emerald">On Delivery</span>
+                            </div>
+                            <p class="text-xs font-extrabold text-yaa-indigo">Pay with Cash</p>
+                            <p class="text-[10px] text-yaa-muted">Settle in cash with rider</p>
+                        </button>
+                    </div>
+
+                    <!-- Country-Specific MoMo / Local Service Selector -->
+                    <div id="momoProviderBox" class="bg-yaa-bg p-3 rounded-xl border border-yaa-border space-y-2.5">
+                        <label for="momoServiceSelect" class="block text-[10px] font-bold uppercase tracking-wider text-yaa-muted">
+                            Select MoMo / Local Payment Service
+                        </label>
+                        <select id="momoServiceSelect" onchange="saveProfilePreferences()" class="w-full bg-white border border-yaa-border rounded-xl px-3 py-2 text-xs font-extrabold text-yaa-indigo focus:outline-none focus:border-yaa-coral">
+                            <!-- Populated based on selected West African country -->
+                        </select>
+
+                        <div>
+                            <label for="momoAccountNumber" class="block text-[10px] font-bold uppercase tracking-wider text-yaa-muted mb-1">
+                                MoMo / Wallet Number or Tag
+                            </label>
+                            <input id="momoAccountNumber" type="text" onchange="saveProfilePreferences()" value="024 555 0198" placeholder="Enter wallet number" class="w-full bg-white border border-yaa-border rounded-xl px-3 py-2 text-xs font-bold text-yaa-ink focus:outline-none focus:border-yaa-coral">
+                        </div>
+                    </div>
+
+                    <div id="cashNoteBox" class="hidden bg-yaa-emeraldSoft p-3 rounded-xl border border-yaa-emerald/25 text-xs text-yaa-emerald font-semibold">
+                        <i class="fa-solid fa-circle-info mr-1"></i>
+                        Cash payment selected. Please keep local currency ready when your rider arrives.
+                    </div>
+                </div>
+
+                <!-- Quick Action Launchpad After Profile Setup -->
+                <div class="bg-yaa-card p-4 rounded-2xl border border-yaa-border shadow-xs space-y-2.5">
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-yaa-indigo">Choose What You Want to Do</h3>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="switchCustomerWorkspace('food')" class="p-3 rounded-xl bg-yaa-coralSoft hover:bg-yaa-coral hover:text-white text-yaa-coral border border-yaa-coral/25 transition flex items-center gap-2.5 text-left">
+                            <i class="fa-solid fa-bowl-food text-base shrink-0"></i>
+                            <div>
+                                <span class="block text-xs font-extrabold">Food & Kitchens</span>
+                                <span class="block text-[10px] opacity-80">Meals & restaurants</span>
+                            </div>
+                        </button>
+                        <button type="button" onclick="switchCustomerWorkspace('shop')" class="p-3 rounded-xl bg-yaa-surface hover:bg-yaa-indigo hover:text-white text-yaa-indigo border border-yaa-border transition flex items-center gap-2.5 text-left">
+                            <i class="fa-solid fa-bag-shopping text-base shrink-0"></i>
+                            <div>
+                                <span class="block text-xs font-extrabold">Shopping Places</span>
+                                <span class="block text-[10px] opacity-80">Markets, groceries & goods</span>
+                            </div>
+                        </button>
+                        <button type="button" onclick="switchCustomerWorkspace('send')" class="p-3 rounded-xl bg-yaa-surface hover:bg-yaa-indigo hover:text-white text-yaa-indigo border border-yaa-border transition flex items-center gap-2.5 text-left">
+                            <i class="fa-solid fa-paper-plane text-base shrink-0"></i>
+                            <div>
+                                <span class="block text-xs font-extrabold">Send Package</span>
+                                <span class="block text-[10px] opacity-80">Bicycle, Okada, Fast</span>
+                            </div>
+                        </button>
+                        <button type="button" onclick="openSellerChat()" class="p-3 rounded-xl bg-yaa-emeraldSoft hover:bg-yaa-emerald hover:text-white text-yaa-emerald border border-yaa-emerald/25 transition flex items-center gap-2.5 text-left">
+                            <i class="fa-solid fa-comments text-base shrink-0"></i>
+                            <div>
+                                <span class="block text-xs font-extrabold">Chat Sellers</span>
+                                <span class="block text-[10px] opacity-80">Ask stock & availability</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================= -->
+            <!-- STAGE 2B: FOOD, RESTAURANTS & KITCHENS HUB + SEARCH & CHAT    -->
+            <!-- ============================================================= -->
+            <section id="view-food" class="hidden p-4 space-y-4">
+                <!-- Active Payment Summary Strip -->
+                <div class="bg-yaa-card px-3.5 py-2.5 rounded-2xl border border-yaa-border flex items-center justify-between text-xs shadow-xs">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <i class="fa-solid fa-credit-card text-yaa-coral shrink-0"></i>
+                        <span class="text-yaa-muted font-medium truncate">Paying via:</span>
+                        <span id="foodActivePaymentBadge" class="font-extrabold text-yaa-indigo truncate">MTN MoMo</span>
+                    </div>
+                    <button type="button" onclick="switchCustomerWorkspace('profile')" class="text-[11px] font-extrabold text-yaa-coral hover:underline shrink-0 ml-2">
+                        Change
+                    </button>
+                </div>
+
+                <!-- Pre-Order Category Selection: Food, Restaurant / Kitchen, Shopping Place -->
+                <div class="bg-yaa-card p-3.5 rounded-2xl border border-yaa-border shadow-xs space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xs font-extrabold text-yaa-indigo flex items-center gap-1.5">
+                            <i class="fa-solid fa-compass text-yaa-coral"></i>
+                            <span>Select Category or Place to Order</span>
+                        </h3>
+                        <span class="text-[10px] font-bold text-yaa-coral">Pre-Order Hub</span>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" id="catPill-food" onclick="selectPreOrderCategory('food')" class="p-2.5 rounded-xl border-2 border-yaa-coral bg-yaa-coralSoft text-left transition">
+                            <div class="flex items-center justify-between mb-1">
+                                <i class="fa-solid fa-bowl-food text-yaa-coral text-xs"></i>
+                                <span class="text-[8px] font-black uppercase px-1.5 py-0.5 rounded bg-white text-yaa-coral">Meals</span>
+                            </div>
+                            <p class="text-[11px] font-extrabold text-yaa-indigo">Food</p>
+                            <p class="text-[9px] text-yaa-muted truncate">Dishes & combos</p>
+                        </button>
+
+                        <button type="button" id="catPill-restaurant" onclick="selectPreOrderCategory('restaurant')" class="p-2.5 rounded-xl border border-yaa-border bg-yaa-surface hover:border-yaa-indigo/40 text-left transition">
+                            <div class="flex items-center justify-between mb-1">
+                                <i class="fa-solid fa-utensils text-yaa-indigo text-xs"></i>
+                                <span class="text-[8px] font-black uppercase px-1.5 py-0.5 rounded bg-white text-yaa-indigo">Kitchens</span>
+                            </div>
+                            <p class="text-[11px] font-extrabold text-yaa-indigo">Restaurant</p>
+                            <p class="text-[9px] text-yaa-muted truncate">Kitchens & spots</p>
+                        </button>
+
+                        <button type="button" id="catPill-shopping" onclick="selectPreOrderCategory('shopping')" class="p-2.5 rounded-xl border border-yaa-border bg-yaa-surface hover:border-yaa-indigo/40 text-left transition">
+                            <div class="flex items-center justify-between mb-1">
+                                <i class="fa-solid fa-store text-yaa-emerald text-xs"></i>
+                                <span class="text-[8px] font-black uppercase px-1.5 py-0.5 rounded bg-white text-yaa-emerald">Market</span>
+                            </div>
+                            <p class="text-[11px] font-extrabold text-yaa-indigo">Shopping</p>
+                            <p class="text-[9px] text-yaa-muted truncate">Shops & stores</p>
+                        </button>
+                    </div>
+
+                    <!-- Live Search Bar across Food, Restaurant/Kitchen Name, Shopping Place & Items -->
+                    <div class="relative pt-1">
+                        <i class="fa-solid fa-magnifying-glass text-yaa-muted text-xs absolute left-3 top-[19px]"></i>
+                        <input id="unifiedSearchInput" type="text" oninput="handleUnifiedSearch(this.value)" placeholder="Search food, restaurant, kitchen, shop or product..." class="w-full bg-yaa-bg border border-yaa-border rounded-xl pl-8 pr-8 py-2 text-xs font-bold text-yaa-ink focus:outline-none focus:border-yaa-coral">
+                        <button id="clearSearchBtn" type="button" onclick="clearUnifiedSearch()" class="hidden text-yaa-muted hover:text-yaa-coral text-xs absolute right-3 top-[19px]">
+                            <i class="fa-solid fa-circle-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Matching Places (Restaurants, Kitchens & Shopping Places) with Direct Selection & Seller Chat -->
+                <div class="bg-yaa-card p-3.5 rounded-2xl border border-yaa-border shadow-xs space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <h3 id="placesSectionTitle" class="text-xs font-extrabold text-yaa-indigo flex items-center gap-1.5">
+                            <i class="fa-solid fa-storefront text-yaa-coral"></i>
+                            <span>Restaurants, Kitchens & Shops</span>
+                        </h3>
+                        <span id="placesCountBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-yaa-surface text-yaa-indigo">0 places</span>
+                    </div>
+                    <div id="matchingPlacesList" class="space-y-2"></div>
+                </div>
+
+                <!-- Rider Tier Selector: Ordered Strictly from Cheapest to Highest (Bicycle -> Okada -> Fast) -->
+                <div class="bg-yaa-card p-3.5 rounded-2xl border border-yaa-border shadow-xs space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xs font-extrabold text-yaa-indigo flex items-center gap-1.5">
+                            <i class="fa-solid fa-gauge-high text-yaa-coral"></i>
+                            <span>Select Rider Tier (Cheapest → Highest)</span>
+                        </h3>
+                        <span class="text-[10px] font-bold text-yaa-muted">3 Tiers</span>
+                    </div>
+                    <div id="foodRiderTierGrid" class="grid grid-cols-3 gap-2">
+                        <!-- Rendered dynamically with Bicycle (Cheapest), Okada (Mid), Fast (Highest) -->
+                    </div>
+                </div>
+
+                <!-- Food Menu Cards (Filtered by Selected Place / Search) -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between px-0.5">
+                        <h3 id="foodMenuHeading" class="text-xs font-extrabold uppercase tracking-wider text-yaa-indigo">Available Dishes & Kitchens</h3>
+                        <button id="resetPlaceFilterBtn" type="button" onclick="clearSelectedPlaceFilter()" class="hidden text-[11px] font-bold text-yaa-coral hover:underline">Show All Places</button>
+                    </div>
+                    <div id="foodCatalogList" class="space-y-3"></div>
+                </div>
+
+                <!-- Food Basket & Checkout Card -->
+                <div id="foodCheckoutBox" class="bg-yaa-card p-4 rounded-2xl border-2 border-yaa-coral shadow-lg shadow-yaa-coral/10 space-y-3">
+                    <div class="flex items-center justify-between border-b border-yaa-border pb-2">
+                        <h3 class="text-xs font-extrabold text-yaa-indigo flex items-center gap-1.5">
+                            <i class="fa-solid fa-basket-shopping text-yaa-coral"></i>
+                            <span>Your Food Order</span>
+                        </h3>
+                        <button type="button" onclick="resetFoodBasket()" class="text-[11px] font-bold text-yaa-coral hover:underline">Reset</button>
+                    </div>
+
+                    <div id="foodBasketItems" class="space-y-1.5 text-xs"></div>
+
+                    <div class="bg-yaa-bg p-3 rounded-xl border border-yaa-border space-y-1 text-xs">
+                        <div class="flex justify-between text-yaa-muted">
+                            <span>Food Subtotal</span>
+                            <span id="foodSubtotalText" class="font-bold text-yaa-ink">0.00</span>
+                        </div>
+                        <div class="flex justify-between text-yaa-muted">
+                            <span id="foodRiderFeeLabel">Rider Fare (Bicycle)</span>
+                            <span id="foodRiderFeeText" class="font-bold text-yaa-ink">0.00</span>
+                        </div>
+                        <div class="flex justify-between text-sm font-black text-yaa-indigo pt-1.5 border-t border-yaa-border">
+                            <span>Total</span>
+                            <span id="foodTotalText" class="text-yaa-coral">0.00</span>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="submitFoodOrder()" class="w-full py-3.5 rounded-xl bg-yaa-coral hover:bg-yaa-coralHover text-white font-extrabold text-xs shadow-md shadow-yaa-coral/25 transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-motorcycle"></i>
+                        <span>Place Food Order & Track Rider</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ============================================================= -->
+            <!-- STAGE 2C-SHOP: SHOPPING PLACES & MARKETPLACE + SEARCH & CHAT  -->
+            <!-- ============================================================= -->
+            <section id="view-shop" class="hidden p-4 space-y-4">
+                <!-- Active Payment & Category Strip -->
+                <div class="bg-yaa-card px-3.5 py-2.5 rounded-2xl border border-yaa-border flex items-center justify-between text-xs shadow-xs">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <i class="fa-solid fa-bag-shopping text-yaa-emerald shrink-0"></i>
+                        <span class="text-yaa-muted font-medium truncate">Shopping Pay:</span>
+                        <span id="shopActivePaymentBadge" class="font-extrabold text-yaa-indigo truncate">MTN MoMo</span>
+                    </div>
+                    <button type="button" onclick="openSellerChat('shop_market')" class="text-[11px] font-extrabold text-yaa-coral hover:underline shrink-0 ml-2 flex items-center gap-1">
+                        <i class="fa-solid fa-comments"></i> Ask Seller
+                    </button>
+                </div>
+
+                <!-- Shopping Search & Store Filter -->
+                <div class="bg-yaa-card p-3.5 rounded-2xl border border-yaa-border shadow-xs space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xs font-extrabold text-yaa-indigo flex items-center gap-1.5">
+                            <i class="fa-solid fa-store text-yaa-emerald"></i>
+                            <span>Shopping Places & Products</span>
+                        </h3>
+                        <span class="text-[10px] font-bold text-yaa-emerald">Live Stock Chat</span>
+                    </div>
+
+                    <div class="relative">
+                        <i class="fa-solid fa-magnifying-glass text-yaa-muted text-xs absolute left-3 top-2.5"></i>
+                        <input id="shopSearchInput" type="text" oninput="handleShopSearch(this.value)" placeholder="Search shop name, groceries, provisions, gadgets..." class="w-full bg-yaa-bg border border-yaa-border rounded-xl pl-8 pr-3 py-2 text-xs font-bold text-yaa-ink focus:outline-none focus:border-yaa-coral">
+                    </div>
+
+                    <div id="shoppingStoresStrip" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+                </div>
+
+                <!-- Rider Tier Selector for Shopping (Bicycle -> Okada -> Fast) -->
+                <div class="bg-yaa-card p-3.5 rounded-2xl border border-yaa-border shadow-xs space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xs font-extrabold text-yaa-indigo flex items-center gap-1.5">
+                            <i class="fa-solid fa-gauge-high text-yaa-coral"></i>
+                            <span>Shopping Rider Tier (Cheapest → Highest)</span>
+                        </h3>
+                        <span class="text-[10px] font-bold text-yaa-muted">3 Tiers</span>
+                    </div>
+                    <div id="shopRiderTierGrid" class="grid grid-cols-3 gap-2"></div>
+                </div>
+
+                <!-- Shopping Marketplace Products List -->
+                <div id="shopCatalogList" class="space-y-3"></div>
+
+                <!-- Shopping Basket & Checkout Card -->
+                <div class="bg-yaa-card p-4 rounded-2xl border-2 border-yaa-indigo shadow-lg shadow-yaa-indigo/10 space-y-3">
+                    <div class="flex items-center justify-between border-b border-yaa-border pb-2">
+                        <h3 class="text-xs font-extrabold text-yaa-indigo flex items-center gap-1.5">
+                            <i class="fa-solid fa-cart-shopping text-yaa-coral"></i>
+                            <span>Your Shopping Bag</span>
+                        </h3>
+                        <button type="button" onclick="resetShopBasket()" class="text-[11px] font-bold text-yaa-coral hover:underline">Reset</button>
+                    </div>
+
+                    <div id="shopBasketItems" class="space-y-1.5 text-xs"></div>
+
+                    <div class="bg-yaa-bg p-3 rounded-xl border border-yaa-border space-y-1 text-xs">
+                        <div class="flex justify-between text-yaa-muted">
+                            <span>Items Subtotal</span>
+                            <span id="shopSubtotalText" class="font-bold text-yaa-ink">0.00</span>
+                        </div>
+                        <div class="flex justify-between text-yaa-muted">
+                            <span id="shopRiderFeeLabel">Rider Fare (Bicycle)</span>
+                            <span id="shopRiderFeeText" class="font-bold text-yaa-ink">0.00</span>
+                        </div>
+                        <div class="flex justify-between text-sm font-black text-yaa-indigo pt-1.5 border-t border-yaa-border">
+                            <span>Total</span>
+                            <span id="shopTotalText" class="text-yaa-coral">0.00</span>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="submitShoppingOrder()" class="w-full py-3.5 rounded-xl bg-yaa-indigo hover:bg-yaa-indigo/95 text-white font-extrabold text-xs shadow-md shadow-yaa-indigo/25 transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-bag-shopping text-[#FDE047]"></i>
+                        <span>Checkout Shopping & Track Rider</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ============================================================= -->
+            <!-- STAGE 2D: SEND PACKAGE (WITH CHEAPEST-TO-HIGHEST RIDER TIERS) -->
+            <!-- ============================================================= -->
+            <section id="view-send" class="hidden p-4 space-y-4">
+                <div class="bg-yaa-card p-4 rounded-2xl border border-yaa-border shadow-xs space-y-3.5">
+                    <div class="flex items-center justify-between">
+                        <h2 class="font-extrabold text-sm text-yaa-indigo">Send a Package</h2>
+                        <span id="sendPaymentBadge" class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-yaa-coralSoft text-yaa-coral">MTN MoMo</span>
+                    </div>
+
+                    <!-- Pickup & Dropoff -->
+                    <div class="bg-yaa-bg p-3 rounded-xl border border-yaa-border space-y-2.5">
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-yaa-muted mb-1">Pickup Point</label>
+                            <input id="sendPickupInput" type="text" oninput="updateSendFarePreview()" value="Osu Oxford St, near Dan's" class="w-full bg-white border border-yaa-border rounded-xl px-3 py-2 text-xs font-bold text-yaa-ink focus:outline-none focus:border-yaa-coral">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-yaa-muted mb-1">Drop-off Destination</label>
+                            <input id="sendDropoffInput" type="text" oninput="updateSendFarePreview()" value="East Legon, A&C Mall" class="w-full bg-white border border-yaa-border rounded-xl px-3 py-2 text-xs font-bold text-yaa-ink focus:outline-none focus:border-yaa-coral">
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase tracking-wider text-yaa-muted mb-1">Package Item</label>
+                                <input id="sendItemDescInput" type="text" value="Documents & Laptop Charger" class="w-full bg-white border border-yaa-border rounded-xl px-3 py-2 text-xs font-bold text-yaa-ink focus:outline-none focus:border-yaa-coral">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase tracking-wider text-yaa-muted mb-1">Recipient Phone</label>
+                                <input id="sendRecipientPhoneInput" type="tel" value="+233 24 910 2234" class="w-full bg-white border border-yaa-border rounded-xl px-3 py-2 text-xs font-bold text-yaa-ink focus:outline-none focus:border-yaa-coral">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rider Tier Selector: Ordered Strictly from Cheapest to Highest (Bicycle -> Okada -> Fast) -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <label class="text-xs font-extrabold text-yaa-indigo">Choose Rider (Cheapest → Highest)</label>
+                            <span id="sendDistanceReadout" class="text-[11px] font-bold text-yaa-muted">6.4 km</span>
+                        </div>
+                        <div id="sendRiderTierGrid" class="grid grid-cols-3 gap-2">
+                            <!-- Rendered dynamically with Bicycle (Cheapest), Okada (Mid), Fast (Highest) -->
+                        </div>
+                    </div>
+
+                    <!-- Fare Summary & Dispatch Button -->
+                    <div class="bg-yaa-bg p-3 rounded-xl border border-yaa-border flex items-center justify-between">
+                        <div>
+                            <span class="block text-[10px] font-bold uppercase text-yaa-muted">Dispatch Fare</span>
+                            <span id="sendSelectedTierSummary" class="text-xs font-extrabold text-yaa-indigo">Bicycle (Cheapest)</span>
+                        </div>
+                        <span id="sendFareTotalText" class="text-base font-black text-yaa-coral">0.00</span>
+                    </div>
+
+                    <button type="button" onclick="submitSendPackage()" class="w-full py-3.5 rounded-xl bg-yaa-coral hover:bg-yaa-coralHover text-white font-extrabold text-xs shadow-md shadow-yaa-coral/25 transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Dispatch Package & Open Live Map</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ============================================================= -->
+            <!-- STAGE 2E: UNIQUE INTERACTIVE LIVE TRACKING MAP & PACKAGES     -->
+            <!-- ============================================================= -->
+            <section id="view-track" class="hidden p-4 space-y-4">
+                <!-- Shipment / Order Switcher + Receive Incoming Package Action -->
+                <div class="bg-yaa-card p-3 rounded-2xl border border-yaa-border shadow-xs space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold text-yaa-indigo flex items-center gap-1.5">
+                            <i class="fa-solid fa-satellite-dish text-yaa-coral"></i>
+                            <span>Live Tracking & Incoming</span>
+                        </span>
+                        <button type="button" onclick="simulateIncomingPackage()" class="px-2.5 py-1.5 rounded-xl bg-yaa-emeraldSoft hover:bg-yaa-emerald hover:text-white text-yaa-emerald border border-yaa-emerald/30 text-[10px] font-extrabold transition flex items-center gap-1">
+                            <i class="fa-solid fa-box-open"></i>
+                            <span>+ Incoming Package</span>
+                        </button>
+                    </div>
+
+                    <!-- Order / Package Selector Pills -->
+                    <div id="trackingOrderTabs" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+                </div>
+
+                <!-- Extraordinary Interactive Canvas Tracking Map -->
+                <div class="bg-yaa-card rounded-2xl border border-yaa-border shadow-sm overflow-hidden">
+                    <!-- Telemetry Top Bar -->
+                    <div class="px-3.5 py-2.5 bg-yaa-indigo text-white flex items-center justify-between text-[11px]">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="w-2 h-2 rounded-full bg-yaa-coral shrink-0"></span>
+                            <span id="mapOrderTitle" class="font-extrabold truncate">YG-901 • Food Order</span>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span id="mapEtaBadge" class="px-2 py-0.5 rounded-md bg-white/15 text-[#FDE047] font-black text-[10px]">ETA 9m</span>
+                            <span id="mapProgressBadge" class="font-extrabold text-emerald-300 text-[10px]">38%</span>
+                        </div>
+                    </div>
+
+                    <!-- Interactive HTML5 Canvas Viewport -->
+                    <div class="relative w-full h-56 bg-[#0F172A] select-none">
+                        <canvas id="liveTrackingCanvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+
+                        <!-- Floating Map Controls (Zoom, Center on Rider, Toggle Grid/Radar) -->
+                        <div class="absolute top-2.5 right-2.5 flex flex-col gap-1.5 z-10">
+                            <button type="button" onclick="adjustMapZoom(0.2)" title="Zoom In" class="w-7 h-7 rounded-lg bg-white/95 text-yaa-indigo shadow flex items-center justify-center text-xs font-black hover:bg-white">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                            <button type="button" onclick="adjustMapZoom(-0.2)" title="Zoom Out" class="w-7 h-7 rounded-lg bg-white/95 text-yaa-indigo shadow flex items-center justify-center text-xs font-black hover:bg-white">
+                                <i class="fa-solid fa-minus"></i>
+                            </button>
+                            <button type="button" onclick="resetMapView()" title="Center on Rider" class="w-7 h-7 rounded-lg bg-yaa-coral text-white shadow flex items-center justify-center text-xs font-black hover:bg-yaa-coralHover">
+                                <i class="fa-solid fa-crosshairs"></i>
+                            </button>
+                        </div>
+
+                        <!-- Bottom-Left Live Rider & Tier Pill -->
+                        <div id="mapRiderHud" class="absolute bottom-2.5 left-2.5 right-2.5 bg-slate-900/85 backdrop-blur-md border border-white/15 rounded-xl px-3 py-2 flex items-center justify-between text-white text-[11px]">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span id="mapRiderIconBadge" class="w-7 h-7 rounded-lg bg-yaa-coral flex items-center justify-center text-white shrink-0">
+                                    <i class="fa-solid fa-motorcycle text-xs"></i>
+                                </span>
+                                <div class="min-w-0">
+                                    <p id="mapRiderStatusText" class="font-extrabold truncate">Rider approaching destination</p>
+                                    <p id="mapRouteCoordsText" class="text-[10px] text-slate-300 truncate">Pickup → Drop-off</p>
+                                </div>
+                            </div>
+                            <span id="mapTierPill" class="text-[10px] font-black px-2 py-0.5 rounded bg-white/10 text-[#FDE047] shrink-0 ml-2">OKADA</span>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Simulation & Delivery Controls -->
+                    <div class="p-3 bg-yaa-surface/70 border-t border-yaa-border space-y-2.5">
+                        <div class="flex items-center justify-between text-[10px] font-bold text-yaa-muted">
+                            <span id="trackStageLabel">STAGE: EN ROUTE TO CUSTOMER</span>
+                            <span id="trackPaymentSummary" class="text-yaa-indigo font-extrabold">MTN MoMo</span>
+                        </div>
+
+                        <!-- Progress Scrub Bar -->
+                        <input id="trackProgressSlider" type="range" min="0" max="100" value="38" oninput="scrubTrackingProgress(this.value)" class="w-full accent-yaa-coral cursor-pointer h-1.5 bg-yaa-border rounded-lg">
+
+                        <div class="grid grid-cols-3 gap-1.5">
+                            <button type="button" id="autoPlayTrackBtn" onclick="toggleAutoTrackSimulation()" class="py-2 px-2 rounded-xl bg-yaa-indigo text-white font-extrabold text-[11px] flex items-center justify-center gap-1 hover:bg-yaa-indigo/90 transition">
+                                <i id="autoPlayIcon" class="fa-solid fa-pause"></i>
+                                <span id="autoPlayLabel">Live Move</span>
+                            </button>
+                            <button type="button" onclick="stepTrackingForward(20)" class="py-2 px-2 rounded-xl bg-white border border-yaa-border text-yaa-indigo font-extrabold text-[11px] flex items-center justify-center gap-1 hover:border-yaa-coral transition">
+                                <i class="fa-solid fa-forward-step text-yaa-coral"></i>
+                                <span>+20% Trip</span>
+                            </button>
+                            <button type="button" onclick="markSelectedOrderReceived()" class="py-2 px-2 rounded-xl bg-yaa-emerald text-white font-extrabold text-[11px] flex items-center justify-center gap-1 hover:brightness-105 transition">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span>Confirm Got</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Customer Orders & Incoming/Sent Packages List -->
+                <div class="space-y-2">
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-yaa-indigo">My Food, Shopping, Sent & Incoming</h3>
+                    <div id="customerShipmentsList" class="space-y-2.5"></div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ================================================================= -->
+        <!-- CUSTOMER-TO-SELLER / MARKETPLACE AVAILABILITY CHAT DRAWER       -->
+        <!-- ================================================================= -->
+        <div id="sellerChatDrawer" class="hidden absolute inset-0 z-40 bg-yaa-indigo/45 backdrop-blur-xs flex flex-col justify-end">
+            <div class="bg-yaa-card rounded-t-[28px] border-t-2 border-yaa-coral shadow-2xl h-[86%] flex flex-col overflow-hidden">
+                <!-- Chat Header -->
+                <div class="px-4 py-3 bg-yaa-indigo text-white flex items-center justify-between shrink-0">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-9 h-9 rounded-xl bg-yaa-coral flex items-center justify-center text-white shrink-0">
+                            <i id="chatSellerIcon" class="fa-solid fa-store text-sm"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5">
+                                <h3 id="chatSellerTitle" class="text-xs font-extrabold truncate">YaaGo Kitchen Hub</h3>
+                                <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 shrink-0">ONLINE</span>
+                            </div>
+                            <p id="chatSellerSubtitle" class="text-[10px] text-white/75 truncate">Ask if dishes or products are available</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="closeSellerChat()" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-xs transition shrink-0">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- Seller / Marketplace Switcher Strip -->
+                <div id="chatSellerTabs" class="flex gap-1.5 px-3 py-2 bg-yaa-surface border-b border-yaa-border overflow-x-auto no-scrollbar shrink-0"></div>
+
+                <!-- Quick Availability Question Chips -->
+                <div class="px-3 py-2 bg-yaa-bg border-b border-yaa-border shrink-0 space-y-1.5">
+                    <span class="block text-[9px] font-extrabold uppercase tracking-wider text-yaa-muted">Quick Availability Questions</span>
+                    <div id="quickAvailabilityChips" class="flex gap-1.5 overflow-x-auto no-scrollbar"></div>
+                </div>
+
+                <!-- Conversation Messages Feed -->
+                <div id="sellerChatMessages" class="flex-1 overflow-y-auto p-3.5 space-y-2.5 bg-yaa-bg"></div>
+
+                <!-- Message Composer -->
+                <form onsubmit="handleSendChatMessage(event)" class="p-3 bg-yaa-card border-t border-yaa-border flex items-center gap-2 shrink-0">
+                    <input id="sellerChatInput" type="text" placeholder="Ask if this food or product is available..." class="flex-1 bg-yaa-bg border border-yaa-border rounded-xl px-3 py-2.5 text-xs font-semibold text-yaa-ink focus:outline-none focus:border-yaa-coral">
+                    <button type="submit" class="px-3.5 py-2.5 rounded-xl bg-yaa-coral hover:bg-yaa-coralHover text-white font-extrabold text-xs shadow-xs transition flex items-center gap-1 shrink-0">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Send</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- NON-BLOCKING TOAST NOTIFICATION -->
+        <div id="portalToast" class="pointer-events-none absolute top-20 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-[360px] opacity-0 -translate-y-2 transition-all duration-300">
+            <div class="bg-yaa-indigo text-white px-3.5 py-2.5 rounded-2xl shadow-xl border border-white/15 flex items-center gap-2.5 text-xs font-bold">
+                <span class="w-5 h-5 rounded-full bg-yaa-coral flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-bell text-[10px] text-white"></i>
+                </span>
+                <span id="portalToastMessage">Notification</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        /**
+         * =====================================================================
+         * YAAGO WEST AFRICA — CUSTOMER PORTAL STATE, SHOPPING & SELLER CHAT
+         * =====================================================================
+         */
+
+        // All 16 West African (ECOWAS + Mauritania) Countries with Dial Codes, Currencies & Local MoMo/Payment Services
+        const WEST_AFRICA_COUNTRIES = [
+            {
+                code: 'GH',
+                name: 'Ghana',
+                flag: '🇬🇭',
+                dialCode: '+233',
+                currency: 'GHS',
+                symbol: 'GH₵',
+                rateFromGhs: 1.0,
+                hubs: ['Osu, Accra', 'East Legon, Accra', 'Kumasi Central', 'Takoradi Harbour'],
+                momoServices: ['MTN MoMo', 'Telecel Cash', 'AT Money (AirtelTigo)', 'Zeepay']
+            },
+            {
+                code: 'NG',
+                name: 'Nigeria',
+                flag: '🇳🇬',
+                dialCode: '+234',
+                currency: 'NGN',
+                symbol: '₦',
+                rateFromGhs: 105.0,
+                hubs: ['Lekki Phase 1, Lagos', 'Ikeja GRA, Lagos', 'Wuse II, Abuja', 'GRA, Port Harcourt'],
+                momoServices: ['OPay', 'Moniepoint', 'PalmPay', 'Paga MoMo', 'Paystack Wallet']
+            },
+            {
+                code: 'SN',
+                name: 'Senegal',
+                flag: '🇸🇳',
+                dialCode: '+221',
+                currency: 'XOF',
+                symbol: 'CFA ',
+                rateFromGhs: 40.0,
+                hubs: ['Plateau, Dakar', 'Almadies, Dakar', 'Mermoz, Dakar', 'Thiès Centre'],
+                momoServices: ['Orange Money', 'Wave', 'Free Money', 'Yas Money']
+            },
+            {
+                code: 'CI',
+                name: "Côte d'Ivoire",
+                flag: '🇨🇮',
+                dialCode: '+225',
+                currency: 'XOF',
+                symbol: 'CFA ',
+                rateFromGhs: 40.0,
+                hubs: ['Cocody, Abidjan', 'Plateau, Abidjan', 'Marcory, Abidjan', 'Yamoussoukro'],
+                momoServices: ['Orange Money', 'Wave', 'MTN MoMo CI', 'Moov Money']
+            },
+            {
+                code: 'ML',
+                name: 'Mali',
+                flag: '🇲🇱',
+                dialCode: '+223',
+                currency: 'XOF',
+                symbol: 'CFA ',
+                rateFromGhs: 40.0,
+                hubs: ['ACI 2000, Bamako', 'Hippodrome, Bamako', 'Sikasso Centre'],
+                momoServices: ['Orange Money Mali', 'Moov Money Malitel', 'Sama Money']
+            },
+            {
+                code: 'BF',
+                name: 'Burkina Faso',
+                flag: '🇧🇫',
+                dialCode: '+226',
+                currency: 'XOF',
+                symbol: 'CFA ',
+                rateFromGhs: 40.0,
+                hubs: ['Ouaga 2000, Ouagadougou', 'Koulouba, Ouagadougou', 'Bobo-Dioulasso'],
+                momoServices: ['Orange Money BF', 'Moov Money', 'Coris Money', 'Telecel Faso']
+            },
+            {
+                code: 'NE',
+                name: 'Niger',
+                flag: '🇳🇪',
+                dialCode: '+227',
+                currency: 'XOF',
+                symbol: 'CFA ',
+                rateFromGhs: 40.0,
+                hubs: ['Plateau, Niamey', 'Terminus, Niamey', 'Zinder Centre'],
+                momoServices: ['Airtel Money Niger', 'Moov Money', 'Orange Money', 'MyNita']
+            },
+            {
+                code: 'GN',
+                name: 'Guinea',
+                flag: '🇬🇳',
+                dialCode: '+224',
+                currency: 'GNF',
+                symbol: 'GNF ',
+                rateFromGhs: 560.0,
+                hubs: ['Kaloum, Conakry', 'Kipe, Conakry', 'Ratoma, Conakry'],
+                momoServices: ['Orange Money Guinée', 'MTN MoMo Guinée', 'PayCard']
+            },
+            {
+                code: 'BJ',
+                name: 'Benin',
+                flag: '🇧🇯',
+                dialCode: '+229',
+                currency: 'XOF',
+                symbol: 'CFA ',
+                rateFromGhs: 40.0,
+                hubs: ['Cadjehoun, Cotonou', 'Akpakpa, Cotonou', 'Porto-Novo'],
+                momoServices: ['MTN MoMo Benin', 'Moov Money Benin', 'Celtiis Cash']
+            },
+            {
+                code: 'TG',
+                name: 'Togo',
+                flag: '🇹🇬',
+                dialCode: '+228',
+                currency: 'XOF',
+                symbol: 'CFA ',
+                rateFromGhs: 40.0,
+                hubs: ['Nyékonakpoè, Lomé', 'Tokoin, Lomé', 'Kara Centre'],
+                momoServices: ['Yas T-Money (Togocom)', 'Moov Money Flooz']
+            },
+            {
+                code: 'SL',
+                name: 'Sierra Leone',
+                flag: '🇸🇱',
+                dialCode: '+232',
+                currency: 'SLE',
+                symbol: 'Le ',
+                rateFromGhs: 1.5,
+                hubs: ['Aberdeen, Freetown', 'Wilberforce, Freetown', 'Bo Central'],
+                momoServices: ['Orange Money SL', 'QMoney (Qcell)', 'Afrimoney']
+            },
+            {
+                code: 'LR',
+                name: 'Liberia',
+                flag: '🇱🇷',
+                dialCode: '+231',
+                currency: 'LRD',
+                symbol: 'L$',
+                rateFromGhs: 12.5,
+                hubs: ['Sinkor, Monrovia', 'Congo Town, Monrovia', 'Paynesville'],
+                momoServices: ['MTN MoMo Liberia', 'Orange Money Liberia']
+            },
+            {
+                code: 'CV',
+                name: 'Cabo Verde',
+                flag: '🇨🇻',
+                dialCode: '+238',
+                currency: 'CVE',
+                symbol: 'Esc ',
+                rateFromGhs: 6.6,
+                hubs: ['Achada Santo António, Praia', 'Mindelo, São Vicente'],
+                momoServices: ['Vinti4 / SISP Mobile', 'Bolsa Pay']
+            },
+            {
+                code: 'GM',
+                name: 'The Gambia',
+                flag: '🇬🇲',
+                dialCode: '+220',
+                currency: 'GMD',
+                symbol: 'D ',
+                rateFromGhs: 4.5,
+                hubs: ['Senegambia, Bijilo', 'Banjul Central', 'Serekunda'],
+                momoServices: ['Wave Gambia', 'AfriMoney Gambia', 'QMoney']
+            },
+            {
+                code: 'GW',
+                name: 'Guinea-Bissau',
+                flag: '🇬🇼',
+                dialCode: '+245',
+                currency: 'XOF',
+                symbol: 'CFA ',
+                rateFromGhs: 40.0,
+                hubs: ['Chão de Papel, Bissau', 'Bairro Militar, Bissau'],
+                momoServices: ['Orange Money Bissau', 'MTN MoMo', 'Telabu']
+            },
+            {
+                code: 'MR',
+                name: 'Mauritania',
+                flag: '🇲🇷',
+                dialCode: '+222',
+                currency: 'MRU',
+                symbol: 'UM ',
+                rateFromGhs: 2.5,
+                hubs: ['Tevragh-Zeina, Nouakchott', 'Ksar, Nouakchott'],
+                momoServices: ['Bankily', 'Masrvi', 'Click Mauritel']
+            }
+        ];
+
+        // Strictly Ordered Rider Tiers: Cheapest (Bicycle) -> Mid (Okada) -> Highest (Fast)
+        const RIDER_TIERS_ORDERED = [
+            {
+                id: 'bicycle',
+                rank: 1,
+                priceBadge: 'CHEAPEST',
+                name: 'Bicycle',
+                subtitle: 'Eco Pedal',
+                icon: 'fa-solid fa-bicycle',
+                baseFeeGhs: 10,
+                perKmGhs: 1.2,
+                speedFactor: 0.75,
+                etaLabel: '16–22m'
+            },
+            {
+                id: 'okada',
+                rank: 2,
+                priceBadge: 'MID TIER',
+                name: 'Okada',
+                subtitle: 'Moto Rider',
+                icon: 'fa-solid fa-motorcycle',
+                baseFeeGhs: 18,
+                perKmGhs: 2.0,
+                speedFactor: 1.15,
+                etaLabel: '9–14m'
+            },
+            {
+                id: 'fast',
+                rank: 3,
+                priceBadge: 'HIGHEST',
+                name: 'Fast',
+                subtitle: 'Priority Express',
+                icon: 'fa-solid fa-bolt',
+                baseFeeGhs: 28,
+                perKmGhs: 3.1,
+                speedFactor: 1.55,
+                etaLabel: '5–8m'
+            }
+        ];
+
+        // Food Places (Restaurants & Kitchens) + Shopping Places (Markets, Groceries & Stores)
+        const VENDOR_PLACES = [
+            {
+                id: 'kitchen_yaago',
+                name: 'YaaGo Kitchen Hub',
+                placeType: 'restaurant', // 'restaurant' | 'shopping'
+                badge: 'Kitchen & Grill',
+                specialty: 'Smoky Jollof, Grilled Chicken, Plantain',
+                prepTime: '12–18m',
+                rating: '4.9 ★',
+                icon: 'fa-solid fa-fire-burner',
+                sampleStockNote: 'Jollof Rice, Grilled Chicken & Sobolo are hot and ready right now.'
+            },
+            {
+                id: 'grill_westcoast',
+                name: 'West Coast Grill & Suya Kitchen',
+                placeType: 'restaurant',
+                badge: 'Restaurant',
+                specialty: 'Spicy Suya / Chichinga, Fried Yam, Kelewele',
+                prepTime: '15–20m',
+                rating: '4.8 ★',
+                icon: 'fa-solid fa-utensils',
+                sampleStockNote: 'Fresh beef & chicken suya skewers are currently grilling.'
+            },
+            {
+                id: 'mama_yaa_spot',
+                name: 'Mama Yaa Home Kitchen',
+                placeType: 'restaurant',
+                badge: 'Local Kitchen',
+                specialty: 'Waakye, Rice & Beans, Meat Pies, Palava Sauce',
+                prepTime: '10–15m',
+                rating: '4.9 ★',
+                icon: 'fa-solid fa-bowl-rice',
+                sampleStockNote: 'Waakye with gari, shito & fish is available in full & mini packs.'
+            },
+            {
+                id: 'shop_market',
+                name: 'Accra-Lagos Provisions & Mini-Mart',
+                placeType: 'shopping',
+                badge: 'Shopping Place',
+                specialty: 'Rice, Cooking Oil, Milk, Snacks & Household Essentials',
+                prepTime: '15–25m',
+                rating: '4.8 ★',
+                icon: 'fa-solid fa-basket-shopping',
+                sampleStockNote: 'All pantry provisions, cooking oil, and canned goods are in stock.'
+            },
+            {
+                id: 'shop_tech_home',
+                name: 'Savannah Tech & Home Goods Mart',
+                placeType: 'shopping',
+                badge: 'Shopping Store',
+                specialty: 'Power Banks, Fast Chargers, Earbuds, Lamps & Care',
+                prepTime: '15–25m',
+                rating: '4.7 ★',
+                icon: 'fa-solid fa-plug-circle-bolt',
+                sampleStockNote: '20,000mAh power banks, USB-C cables, and wireless earbuds are available.'
+            }
+        ];
+
+        // Local West African Food Catalog (Base prices in GHS converted smoothly to selected country currency)
+        const FOOD_MENU_ITEMS = [
+            {
+                id: 'f1',
+                placeId: 'kitchen_yaago',
+                name: 'Jollof Rice, Grilled Chicken & Plantain',
+                vendor: 'YaaGo Kitchen Hub',
+                tag: 'Bestseller',
+                availableText: 'In Stock • Hot Now',
+                basePriceGhs: 48
+            },
+            {
+                id: 'f2',
+                placeId: 'grill_westcoast',
+                name: 'Spicy Suya / Chichinga Platter & Fried Yam',
+                vendor: 'West Coast Grill & Suya Kitchen',
+                tag: 'Popular',
+                availableText: 'In Stock • Fresh Grill',
+                basePriceGhs: 56
+            },
+            {
+                id: 'f3',
+                placeId: 'mama_yaa_spot',
+                name: 'Waakye / Rice & Beans Combo Box',
+                vendor: 'Mama Yaa Home Kitchen',
+                tag: 'Value',
+                availableText: 'In Stock • Ready to Pack',
+                basePriceGhs: 38
+            },
+            {
+                id: 'f4',
+                placeId: 'kitchen_yaago',
+                name: 'Fresh Hibiscus (Sobolo / Bissap) & Meat Pie',
+                vendor: 'YaaGo Kitchen Hub',
+                tag: 'Fresh',
+                availableText: 'In Stock • Chilled',
+                basePriceGhs: 24
+            },
+            {
+                id: 'f5',
+                placeId: 'grill_westcoast',
+                name: 'Spiced Pepper Soup & Assorted Beef',
+                vendor: 'West Coast Grill & Suya Kitchen',
+                tag: 'Steaming',
+                availableText: 'In Stock • Limited Pot',
+                basePriceGhs: 52
+            }
+        ];
+
+        // Shopping Marketplace Products Catalog (Base prices in GHS converted to selected country currency)
+        const SHOP_CATALOG_ITEMS = [
+            {
+                id: 's1',
+                placeId: 'shop_market',
+                name: 'Jasmine & Perfumed Rice Pack (5kg)',
+                storeName: 'Accra-Lagos Provisions & Mini-Mart',
+                category: 'Groceries',
+                stockStatus: 'In Stock (18 bags)',
+                basePriceGhs: 85
+            },
+            {
+                id: 's2',
+                placeId: 'shop_market',
+                name: 'Golden Vegetable Cooking Oil (2L)',
+                storeName: 'Accra-Lagos Provisions & Mini-Mart',
+                category: 'Provisions',
+                stockStatus: 'In Stock (24 bottles)',
+                basePriceGhs: 64
+            },
+            {
+                id: 's3',
+                placeId: 'shop_market',
+                name: 'Evaporated Milk & Milo Breakfast Bundle',
+                storeName: 'Accra-Lagos Provisions & Mini-Mart',
+                category: 'Pantry',
+                stockStatus: 'In Stock (12 bundles)',
+                basePriceGhs: 55
+            },
+            {
+                id: 's4',
+                placeId: 'shop_tech_home',
+                name: '20,000mAh Fast Charge Power Bank',
+                storeName: 'Savannah Tech & Home Goods Mart',
+                category: 'Electronics',
+                stockStatus: 'In Stock (9 units)',
+                basePriceGhs: 145
+            },
+            {
+                id: 's5',
+                placeId: 'shop_tech_home',
+                name: 'Braided Type-C Charger & Wireless Earbuds',
+                storeName: 'Savannah Tech & Home Goods Mart',
+                category: 'Accessories',
+                stockStatus: 'In Stock (14 sets)',
+                basePriceGhs: 95
+            }
+        ];
+
+        // Portal Application State
+        const portalState = {
+            authenticated: false,
+            activeWorkspace: 'profile', // 'profile' | 'food' | 'shop' | 'send' | 'track'
+
+            // Login flow draft state
+            selectedCountryCode: 'GH',
+            authMethod: 'google', // 'google' | 'phone'
+            otpSent: false,
+            pendingLogin: null,
+
+            // Confirmed customer profile & payment preference
+            customer: {
+                fullName: 'Ama Boateng',
+                loginMethod: 'Google Account',
+                contact: 'ama.boateng@gmail.com',
+                countryCode: 'GH',
+                deliveryCity: 'Osu, Accra',
+                paymentMode: 'momo', // 'momo' | 'cash'
+                momoService: 'MTN MoMo',
+                momoAccount: '024 555 0198'
+            },
+
+            // Pre-order category & search state
+            preOrderCategory: 'food', // 'food' | 'restaurant' | 'shopping'
+            unifiedSearchQuery: '',
+            selectedPlaceId: null, // Optional filter when customer taps a place to inspect its items
+
+            // Food ordering state
+            selectedFoodRiderTierId: 'bicycle', // Starts on cheapest: Bicycle
+            foodBasket: {
+                f1: 1,
+                f4: 1
+            },
+
+            // Shopping state
+            selectedShopStoreId: 'all',
+            shopSearchQuery: '',
+            selectedShopRiderTierId: 'bicycle', // Starts on cheapest: Bicycle
+            shopBasket: {
+                s1: 1
+            },
+
+            // Send package state
+            selectedSendRiderTierId: 'bicycle', // Starts on cheapest: Bicycle
+
+            // Seller / Marketplace Chat state
+            chatOpen: false,
+            activeChatSellerId: 'kitchen_yaago',
+            unreadChatCount: 1,
+            chatThreads: {
+                kitchen_yaago: [
+                    {
+                        sender: 'seller',
+                        text: 'Welcome to YaaGo Kitchen Hub! Ask us if any dish, combo, or drink is available right now.',
+                        time: 'Just now'
+                    }
+                ],
+                grill_westcoast: [
+                    {
+                        sender: 'seller',
+                        text: 'West Coast Grill & Suya Kitchen here! Ask about suya availability, spice level, or fried yam.',
+                        time: 'Just now'
+                    }
+                ],
+                mama_yaa_spot: [
+                    {
+                        sender: 'seller',
+                        text: 'Mama Yaa Home Kitchen is open! Ask if Waakye, meat pies, or sides are available.',
+                        time: 'Just now'
+                    }
+                ],
+                shop_market: [
+                    {
+                        sender: 'seller',
+                        text: 'Accra-Lagos Provisions & Mini-Mart online! Ask if any grocery, rice bag, oil, or provision is in stock.',
+                        time: 'Just now'
+                    }
+                ],
+                shop_tech_home: [
+                    {
+                        sender: 'seller',
+                        text: 'Savannah Tech & Home Goods Mart here! Ask if any power bank, charger, or home item is available.',
+                        time: 'Just now'
+                    }
+                ]
+            },
+
+            // Tracking map state
+            selectedOrderId: 'YG-8041',
+            autoMoveRider: true,
+            mapZoom: 1.0,
+            mapPanX: 0,
+            mapPanY: 0,
+
+            // Customer shipments & orders (including food, shopping, incoming & sent packages)
+            shipments: [
+                {
+                    id: 'YG-8041',
+                    kind: 'food', // 'food' | 'shopping' | 'sent' | 'incoming'
+                    title: 'Jollof Rice, Grilled Chicken & Plantain',
+                    subtitle: 'YaaGo Kitchen Hub → Customer Drop-off',
+                    riderTierId: 'okada',
+                    riderName: 'Kwame Mensah',
+                    paymentSummary: 'MTN MoMo',
+                    totalFormatted: 'GH₵ 72.00',
+                    progress: 38,
+                    status: 'Rider En Route',
+                    p1: { x: 75, y: 155, label: 'Kitchen' },
+                    p2: { x: 325, y: 58, label: 'You' }
+                },
+                {
+                    id: 'YG-8042',
+                    kind: 'incoming',
+                    title: 'Incoming Package from Cousin Kofi',
+                    subtitle: 'Central Hub → Your Location',
+                    riderTierId: 'bicycle',
+                    riderName: 'Yaw Boateng (Eco Pedal)',
+                    paymentSummary: 'Cash on Delivery',
+                    totalFormatted: 'GH₵ 18.00',
+                    progress: 64,
+                    status: 'Incoming Rider Nearby',
+                    p1: { x: 65, y: 65, label: 'Parcel Hub' },
+                    p2: { x: 325, y: 145, label: 'Your Pin' }
+                }
+            ]
+        };
+
+        // =====================================================================
+        // INITIALIZATION & CURRENCY HELPERS
+        // =====================================================================
+        function getCountryByCode(code) {
+            return WEST_AFRICA_COUNTRIES.find(c => c.code === code) || WEST_AFRICA_COUNTRIES[0];
+        }
+
+        function getTierById(tierId) {
+            return RIDER_TIERS_ORDERED.find(t => t.id === tierId) || RIDER_TIERS_ORDERED[0];
+        }
+
+        function getPlaceById(placeId) {
+            return VENDOR_PLACES.find(p => p.id === placeId) || VENDOR_PLACES[0];
+        }
+
+        function convertFromGhs(amountGhs, countryCode) {
+            const country = getCountryByCode(countryCode);
+            const raw = amountGhs * country.rateFromGhs;
+            if (country.rateFromGhs >= 100) {
+                return Math.round(raw / 50) * 50;
+            }
+            if (country.rateFromGhs >= 10) {
+                return Math.round(raw / 25) * 25;
+            }
+            return +raw.toFixed(2);
+        }
+
+        function formatMoney(amount, countryCode) {
+            const country = getCountryByCode(countryCode);
+            const formattedNum = country.rateFromGhs >= 10
+                ? Number(amount).toLocaleString('en-US', { maximumFractionDigits: 0 })
+                : Number(amount).toFixed(2);
+            return `${country.symbol}${formattedNum}`;
+        }
+
+        function initPortal() {
+            populateCountryDropdown();
+            handleCountryChange();
+            renderRiderTierGrids();
+            renderPlacesAndFoodHub();
+            renderShoppingHub();
+            updateFoodBasketSummary();
+            updateShopBasketSummary();
+            updateSendFarePreview();
+            updateChatBadgeUi();
+            syncPortalGate();
+            requestAnimationFrame(drawTrackingCanvasLoop);
+        }
+
+        // =====================================================================
+        // 1. WEST AFRICA LOGIN SERVER FLOW
+        // =====================================================================
+        function populateCountryDropdown() {
+            const select = document.getElementById('waCountrySelect');
+            select.innerHTML = WEST_AFRICA_COUNTRIES.map(c =>
+                `<option value="${c.code}" ${c.code === portalState.selectedCountryCode ? 'selected' : ''}>${c.flag} ${c.name} (${c.dialCode} • ${c.currency})</option>`
+            ).join('');
+        }
+
+        function handleCountryChange() {
+            const code = document.getElementById('waCountrySelect').value;
+            portalState.selectedCountryCode = code;
+            const country = getCountryByCode(code);
+
+            document.getElementById('selectedCountryCodePill').textContent = `${country.flag} ${country.dialCode}`;
+            document.getElementById('selectedCountryCurrency').textContent = `${country.currency} (${country.symbol.trim()})`;
+            document.getElementById('phoneDialPrefix').textContent = country.dialCode;
+
+            document.getElementById('countryPaymentBadges').innerHTML = [
+                ...country.momoServices.map(s =>
+                    `<span class="px-2 py-0.5 rounded-md bg-white border border-yaa-border text-[10px] font-bold text-yaa-indigo">${s}</span>`
+                ),
+                `<span class="px-2 py-0.5 rounded-md bg-yaa-emeraldSoft border border-yaa-emerald/25 text-[10px] font-extrabold text-yaa-emerald">Cash</span>`
+            ].join('');
+
+            if (portalState.pendingLogin) {
+                portalState.pendingLogin.countryCode = code;
+                updateLoginConfirmationCard();
+            }
+        }
+
+        function switchAuthMethod(method) {
+            portalState.authMethod = method;
+            const gBtn = document.getElementById('authTab-google');
+            const pBtn = document.getElementById('authTab-phone');
+            const gPanel = document.getElementById('authPanel-google');
+            const pPanel = document.getElementById('authPanel-phone');
+
+            if (method === 'google') {
+                gBtn.className = 'py-2 px-2.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 bg-white text-yaa-indigo shadow-xs transition';
+                pBtn.className = 'py-2 px-2.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 text-yaa-muted hover:text-yaa-indigo transition';
+                gPanel.classList.remove('hidden');
+                pPanel.classList.add('hidden');
+            } else {
+                pBtn.className = 'py-2 px-2.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 bg-white text-yaa-indigo shadow-xs transition';
+                gBtn.className = 'py-2 px-2.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 text-yaa-muted hover:text-yaa-indigo transition';
+                pPanel.classList.remove('hidden');
+                gPanel.classList.add('hidden');
+            }
+            hideLoginFeedback();
+        }
+
+        function submitGoogleLogin() {
+            const nameInput = document.getElementById('googleCustomerName').value.trim();
+            const emailInput = document.getElementById('googleCustomerEmail').value.trim();
+
+            if (!nameInput || !emailInput || !emailInput.includes('@')) {
+                showLoginFeedback('Please enter a valid customer name and Google email address.', 'error');
+                return;
+            }
+
+            portalState.pendingLogin = {
+                fullName: nameInput,
+                loginMethod: 'Google Account',
+                contact: emailInput,
+                countryCode: portalState.selectedCountryCode
+            };
+            updateLoginConfirmationCard();
+            showLoginFeedback('Google sign-in ready. Please confirm your details below.', 'success');
+        }
+
+        function sendLoginOtp() {
+            const nameInput = document.getElementById('phoneCustomerName').value.trim();
+            const phoneDigits = document.getElementById('phoneLocalInput').value.trim();
+
+            if (!nameInput || phoneDigits.length < 6) {
+                showLoginFeedback('Please enter your name and a valid mobile number.', 'error');
+                return;
+            }
+
+            portalState.otpSent = true;
+            document.getElementById('otpVerifyRow').classList.remove('hidden');
+            showLoginFeedback('Verification code (4829) dispatched to your mobile number.', 'success');
+        }
+
+        function verifyPhoneOtpLogin() {
+            const nameInput = document.getElementById('phoneCustomerName').value.trim();
+            const phoneDigits = document.getElementById('phoneLocalInput').value.trim();
+            const otpVal = document.getElementById('otpCodeInput').value.trim();
+            const country = getCountryByCode(portalState.selectedCountryCode);
+
+            if (otpVal.length < 4) {
+                showLoginFeedback('Please enter the 4-digit OTP code (4829).', 'error');
+                return;
+            }
+
+            portalState.pendingLogin = {
+                fullName: nameInput || 'Customer',
+                loginMethod: 'Phone Number + OTP',
+                contact: `${country.dialCode} ${phoneDigits}`,
+                countryCode: portalState.selectedCountryCode
+            };
+            updateLoginConfirmationCard();
+            showLoginFeedback('Phone OTP verified! Confirm your login info to enter your profile.', 'success');
+        }
+
+        function updateLoginConfirmationCard() {
+            const card = document.getElementById('loginConfirmationCard');
+            if (!portalState.pendingLogin) {
+                card.classList.add('hidden');
+                return;
+            }
+
+            const country = getCountryByCode(portalState.pendingLogin.countryCode);
+            document.getElementById('confirmNameDisplay').textContent = portalState.pendingLogin.fullName;
+            document.getElementById('confirmMethodDisplay').textContent = portalState.pendingLogin.loginMethod;
+            document.getElementById('confirmContactDisplay').textContent = portalState.pendingLogin.contact;
+            document.getElementById('confirmCountryDisplay').textContent = `${country.flag} ${country.name} (${country.currency})`;
+            card.classList.remove('hidden');
+        }
+
+        function resetLoginDraft() {
+            portalState.pendingLogin = null;
+            document.getElementById('loginConfirmationCard').classList.add('hidden');
+            hideLoginFeedback();
+        }
+
+        function confirmLoginAndOpenProfile() {
+            if (!portalState.pendingLogin) return;
+
+            const info = portalState.pendingLogin;
+            const country = getCountryByCode(info.countryCode);
+
+            portalState.customer.fullName = info.fullName;
+            portalState.customer.loginMethod = info.loginMethod;
+            portalState.customer.contact = info.contact;
+            portalState.customer.countryCode = info.countryCode;
+            portalState.customer.deliveryCity = country.hubs[0];
+            portalState.customer.momoService = country.momoServices[0];
+
+            if (info.loginMethod.includes('Phone')) {
+                portalState.customer.momoAccount = info.contact;
+            }
+
+            portalState.authenticated = true;
+            portalState.activeWorkspace = 'profile';
+            syncPortalGate();
+            renderProfileView();
+            showToast(`Welcome, ${info.fullName}! Profile ready for ${country.name}.`);
+        }
+
+        function signOutCustomer() {
+            portalState.authenticated = false;
+            portalState.pendingLogin = null;
+            portalState.otpSent = false;
+            portalState.chatOpen = false;
+            document.getElementById('sellerChatDrawer').classList.add('hidden');
+            document.getElementById('loginConfirmationCard').classList.add('hidden');
+            document.getElementById('otpVerifyRow').classList.add('hidden');
+            hideLoginFeedback();
+            syncPortalGate();
+            showToast('Signed out of customer session');
+        }
+
+        function showLoginFeedback(msg, type) {
+            const el = document.getElementById('loginInlineFeedback');
+            el.textContent = msg;
+            el.className = `text-xs font-bold px-3.5 py-2.5 rounded-xl border ${
+                type === 'error'
+                    ? 'bg-red-50 text-red-700 border-red-200'
+                    : 'bg-yaa-emeraldSoft text-yaa-emerald border-yaa-emerald/30'
+            }`;
+            el.classList.remove('hidden');
+        }
+
+        function hideLoginFeedback() {
+            document.getElementById('loginInlineFeedback').classList.add('hidden');
+        }
+
+        // =====================================================================
+        // 2. WORKSPACE NAVIGATION & CUSTOMER PROFILE (CASH OR MOMO)
+        // =====================================================================
+        function syncPortalGate() {
+            const loginStage = document.getElementById('stage-login');
+            const navBar = document.getElementById('customerNavBar');
+            const headerChatBtn = document.getElementById('headerChatBtn');
+            const customerOnlyPill = document.getElementById('customerOnlyPill');
+            const country = getCountryByCode(portalState.customer.countryCode);
+
+            if (!portalState.authenticated) {
+                loginStage.classList.remove('hidden');
+                navBar.classList.add('hidden');
+                navBar.classList.remove('grid');
+                headerChatBtn.classList.add('hidden');
+                headerChatBtn.classList.remove('flex');
+                customerOnlyPill.classList.remove('hidden');
+                ['profile', 'food', 'shop', 'send', 'track'].forEach(w => {
+                    document.getElementById(`view-${w}`).classList.add('hidden');
+                });
+                document.getElementById('headerCountryBadge').textContent = 'WEST AFRICA';
+                document.getElementById('headerSubtitle').textContent = 'Customer Portal • Food, Shop & Chat';
+                return;
+            }
+
+            loginStage.classList.add('hidden');
+            navBar.classList.remove('hidden');
+            navBar.classList.add('grid');
+            headerChatBtn.classList.remove('hidden');
+            headerChatBtn.classList.add('flex');
+            customerOnlyPill.classList.add('hidden');
+            document.getElementById('headerCountryBadge').textContent = `${country.flag} ${country.code}`;
+            document.getElementById('headerSubtitle').textContent = `${portalState.customer.fullName} • ${country.currency}`;
+
+            switchCustomerWorkspace(portalState.activeWorkspace);
+        }
+
+        function switchCustomerWorkspace(workspace) {
+            if (!portalState.authenticated) return;
+            portalState.activeWorkspace = workspace;
+
+            ['profile', 'food', 'shop', 'send', 'track'].forEach(tab => {
+                const btn = document.getElementById(`nav-${tab}`);
+                const view = document.getElementById(`view-${tab}`);
+                if (tab === workspace) {
+                    btn.className = 'py-2 px-1 rounded-xl text-[10px] font-bold flex items-center justify-center gap-1 transition bg-yaa-coral text-white shadow-xs relative';
+                    view.classList.remove('hidden');
+                } else {
+                    btn.className = 'py-2 px-1 rounded-xl text-[10px] font-bold flex items-center justify-center gap-1 transition text-yaa-muted hover:text-yaa-indigo relative';
+                    view.classList.add('hidden');
+                }
+            });
+
+            refreshPaymentBadges();
+            renderRiderTierGrids();
+
+            if (workspace === 'profile') renderProfileView();
+            if (workspace === 'food') {
+                renderPlacesAndFoodHub();
+                updateFoodBasketSummary();
+            }
+            if (workspace === 'shop') {
+                renderShoppingHub();
+                updateShopBasketSummary();
+            }
+            if (workspace === 'send') {
+                updateSendFarePreview();
+            }
+            if (workspace === 'track') {
+                renderTrackingView();
+            }
+        }
+
+        function renderProfileView() {
+            const c = portalState.customer;
+            const country = getCountryByCode(c.countryCode);
+
+            const initials = c.fullName
+                .split(' ')
+                .filter(Boolean)
+                .slice(0, 2)
+                .map(part => part[0].toUpperCase())
+                .join('') || 'CU';
+
+            document.getElementById('profileAvatarInitials').textContent = initials;
+            document.getElementById('profileNameHeading').textContent = c.fullName;
+            document.getElementById('profileContactSub').textContent = `${c.contact} (${c.loginMethod})`;
+            document.getElementById('profileRegionSub').textContent = `${country.flag} ${country.name} • ${country.currency} (${country.dialCode})`;
+            document.getElementById('profileDeliveryCity').value = c.deliveryCity;
+            document.getElementById('paymentCountryLabel').textContent = `${country.flag} ${country.name}`;
+
+            const momoSelect = document.getElementById('momoServiceSelect');
+            momoSelect.innerHTML = country.momoServices.map(srv =>
+                `<option value="${srv}" ${srv === c.momoService ? 'selected' : ''}>${srv}</option>`
+            ).join('');
+            if (!country.momoServices.includes(c.momoService)) {
+                c.momoService = country.momoServices[0];
+                momoSelect.value = c.momoService;
+            }
+
+            document.getElementById('momoAccountNumber').value = c.momoAccount;
+            applyPaymentModeUi();
+            refreshPaymentBadges();
+        }
+
+        function selectPaymentMode(mode) {
+            portalState.customer.paymentMode = mode;
+            applyPaymentModeUi();
+            saveProfilePreferences();
+        }
+
+        function applyPaymentModeUi() {
+            const isMomo = portalState.customer.paymentMode === 'momo';
+            const momoBtn = document.getElementById('payMode-momo');
+            const cashBtn = document.getElementById('payMode-cash');
+
+            if (isMomo) {
+                momoBtn.className = 'p-3 rounded-xl border-2 border-yaa-coral bg-yaa-coralSoft text-left transition';
+                cashBtn.className = 'p-3 rounded-xl border border-yaa-border bg-yaa-surface text-left transition';
+                document.getElementById('momoProviderBox').classList.remove('hidden');
+                document.getElementById('cashNoteBox').classList.add('hidden');
+            } else {
+                cashBtn.className = 'p-3 rounded-xl border-2 border-yaa-emerald bg-yaa-emeraldSoft text-left transition';
+                momoBtn.className = 'p-3 rounded-xl border border-yaa-border bg-yaa-surface text-left transition';
+                document.getElementById('momoProviderBox').classList.add('hidden');
+                document.getElementById('cashNoteBox').classList.remove('hidden');
+            }
+        }
+
+        function saveProfilePreferences() {
+            portalState.customer.deliveryCity = document.getElementById('profileDeliveryCity').value.trim() || 'Central Hub';
+            portalState.customer.momoService = document.getElementById('momoServiceSelect').value;
+            portalState.customer.momoAccount = document.getElementById('momoAccountNumber').value.trim();
+            refreshPaymentBadges();
+        }
+
+        function getActivePaymentLabel() {
+            if (portalState.customer.paymentMode === 'cash') {
+                return 'Cash on Delivery';
+            }
+            return `${portalState.customer.momoService}`;
+        }
+
+        function refreshPaymentBadges() {
+            const label = getActivePaymentLabel();
+            const foodBadge = document.getElementById('foodActivePaymentBadge');
+            const shopBadge = document.getElementById('shopActivePaymentBadge');
+            const sendBadge = document.getElementById('sendPaymentBadge');
+            if (foodBadge) foodBadge.textContent = label;
+            if (shopBadge) shopBadge.textContent = label;
+            if (sendBadge) sendBadge.textContent = label;
+        }
+
+        // =====================================================================
+        // 3. RIDER TIER SELECTOR (CHEAPEST -> HIGHEST: BICYCLE -> OKADA -> FAST)
+        // =====================================================================
+        function getTierFareForDistance(tierId, distanceKm) {
+            const tier = getTierById(tierId);
+            const ghsFare = tier.baseFeeGhs + (tier.perKmGhs * distanceKm);
+            return convertFromGhs(ghsFare, portalState.customer.countryCode);
+        }
+
+        function buildTierCardsHtml(selectedId, distanceKm, onSelectFnName) {
+            return RIDER_TIERS_ORDERED.map(tier => {
+                const isSelected = tier.id === selectedId;
+                const fareVal = getTierFareForDistance(tier.id, distanceKm);
+                const fareFormatted = formatMoney(fareVal, portalState.customer.countryCode);
+
+                return `
+                    <button type="button" onclick="${onSelectFnName}('${tier.id}')" class="p-2.5 rounded-xl border text-left transition flex flex-col justify-between ${
+                        isSelected
+                            ? 'border-2 border-yaa-coral bg-yaa-coralSoft shadow-xs'
+                            : 'border-yaa-border bg-yaa-surface hover:border-yaa-indigo/40'
+                    }">
+                        <div class="flex items-center justify-between gap-1 mb-1">
+                            <i class="${tier.icon} ${isSelected ? 'text-yaa-coral' : 'text-yaa-indigo'} text-sm"></i>
+                            <span class="text-[8px] font-black px-1.5 py-0.5 rounded uppercase ${
+                                tier.rank === 1
+                                    ? 'bg-yaa-emeraldSoft text-yaa-emerald'
+                                    : tier.rank === 2
+                                        ? 'bg-amber-50 text-amber-700'
+                                        : 'bg-yaa-indigo text-white'
+                            }">${tier.priceBadge}</span>
+                        </div>
+                        <p class="text-xs font-extrabold text-yaa-indigo leading-tight">${tier.name}</p>
+                        <p class="text-[9px] text-yaa-muted font-medium">${tier.etaLabel}</p>
+                        <p class="text-xs font-black text-yaa-coral mt-1">${fareFormatted}</p>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderRiderTierGrids() {
+            const foodGrid = document.getElementById('foodRiderTierGrid');
+            const shopGrid = document.getElementById('shopRiderTierGrid');
+            const sendGrid = document.getElementById('sendRiderTierGrid');
+            const sendDist = getSendDistanceKm();
+
+            if (foodGrid) {
+                foodGrid.innerHTML = buildTierCardsHtml(portalState.selectedFoodRiderTierId, 4.5, 'selectFoodRiderTier');
+            }
+            if (shopGrid) {
+                shopGrid.innerHTML = buildTierCardsHtml(portalState.selectedShopRiderTierId, 5.0, 'selectShopRiderTier');
+            }
+            if (sendGrid) {
+                sendGrid.innerHTML = buildTierCardsHtml(portalState.selectedSendRiderTierId, sendDist, 'selectSendRiderTier');
+            }
+        }
+
+        function selectFoodRiderTier(tierId) {
+            portalState.selectedFoodRiderTierId = tierId;
+            renderRiderTierGrids();
+            updateFoodBasketSummary();
+        }
+
+        function selectShopRiderTier(tierId) {
+            portalState.selectedShopRiderTierId = tierId;
+            renderRiderTierGrids();
+            updateShopBasketSummary();
+        }
+
+        function selectSendRiderTier(tierId) {
+            portalState.selectedSendRiderTierId = tierId;
+            renderRiderTierGrids();
+            updateSendFarePreview();
+        }
+
+        // =====================================================================
+        // 4. PRE-ORDER CATEGORY HUB, SEARCH & FOOD / RESTAURANT / SHOPPING
+        // =====================================================================
+        function selectPreOrderCategory(category) {
+            portalState.preOrderCategory = category;
+
+            if (category === 'shopping') {
+                switchCustomerWorkspace('shop');
+                return;
+            }
+
+            syncCategoryPillStyles();
+            renderPlacesAndFoodHub();
+        }
+
+        function syncCategoryPillStyles() {
+            const foodPill = document.getElementById('catPill-food');
+            const restPill = document.getElementById('catPill-restaurant');
+            const shopPill = document.getElementById('catPill-shopping');
+
+            foodPill.className = portalState.preOrderCategory === 'food'
+                ? 'p-2.5 rounded-xl border-2 border-yaa-coral bg-yaa-coralSoft text-left transition'
+                : 'p-2.5 rounded-xl border border-yaa-border bg-yaa-surface hover:border-yaa-indigo/40 text-left transition';
+
+            restPill.className = portalState.preOrderCategory === 'restaurant'
+                ? 'p-2.5 rounded-xl border-2 border-yaa-coral bg-yaa-coralSoft text-left transition'
+                : 'p-2.5 rounded-xl border border-yaa-border bg-yaa-surface hover:border-yaa-indigo/40 text-left transition';
+
+            shopPill.className = portalState.activeWorkspace === 'shop'
+                ? 'p-2.5 rounded-xl border-2 border-yaa-emerald bg-yaa-emeraldSoft text-left transition'
+                : 'p-2.5 rounded-xl border border-yaa-border bg-yaa-surface hover:border-yaa-indigo/40 text-left transition';
+        }
+
+        function handleUnifiedSearch(val) {
+            portalState.unifiedSearchQuery = val.trim().toLowerCase();
+            const clearBtn = document.getElementById('clearSearchBtn');
+            clearBtn.classList.toggle('hidden', portalState.unifiedSearchQuery.length === 0);
+            renderPlacesAndFoodHub();
+        }
+
+        function clearUnifiedSearch() {
+            portalState.unifiedSearchQuery = '';
+            document.getElementById('unifiedSearchInput').value = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            renderPlacesAndFoodHub();
+        }
+
+        function selectPlaceFilter(placeId) {
+            portalState.selectedPlaceId = portalState.selectedPlaceId === placeId ? null : placeId;
+            renderPlacesAndFoodHub();
+        }
+
+        function clearSelectedPlaceFilter() {
+            portalState.selectedPlaceId = null;
+            renderPlacesAndFoodHub();
+        }
+
+        function renderPlacesAndFoodHub() {
+            syncCategoryPillStyles();
+
+            const q = portalState.unifiedSearchQuery;
+            const cat = portalState.preOrderCategory;
+
+            // Filter places by category and search query (matches place name, badge, specialty, or any item inside that place)
+            const filteredPlaces = VENDOR_PLACES.filter(place => {
+                const matchesCategory =
+                    cat === 'food' ||
+                    (cat === 'restaurant' && place.placeType === 'restaurant') ||
+                    (cat === 'shopping' && place.placeType === 'shopping');
+
+                if (!q) return matchesCategory;
+
+                const placeText = `${place.name} ${place.badge} ${place.specialty}`.toLowerCase();
+                const matchingFoodItem = FOOD_MENU_ITEMS.some(item =>
+                    item.placeId === place.id && `${item.name} ${item.tag}`.toLowerCase().includes(q)
+                );
+                const matchingShopItem = SHOP_CATALOG_ITEMS.some(item =>
+                    item.placeId === place.id && `${item.name} ${item.category}`.toLowerCase().includes(q)
+                );
+
+                return placeText.includes(q) || matchingFoodItem || matchingShopItem;
+            });
+
+            const placesTitleEl = document.getElementById('placesSectionTitle');
+            placesTitleEl.innerHTML = cat === 'restaurant'
+                ? `<i class="fa-solid fa-utensils text-yaa-coral"></i><span>Restaurants & Kitchens</span>`
+                : `<i class="fa-solid fa-storefront text-yaa-coral"></i><span>Restaurants, Kitchens & Shops</span>`;
+
+            document.getElementById('placesCountBadge').textContent = `${filteredPlaces.length} ${filteredPlaces.length === 1 ? 'place' : 'places'}`;
+
+            const placesListEl = document.getElementById('matchingPlacesList');
+            if (filteredPlaces.length === 0) {
+                placesListEl.innerHTML = `
+                    <div class="p-3 rounded-xl bg-yaa-bg border border-yaa-border text-xs text-yaa-muted text-center">
+                        No matching food place, kitchen, or shop found for "<strong>${escapeHtml(q)}</strong>".
+                    </div>
+                `;
+            } else {
+                placesListEl.innerHTML = filteredPlaces.map(place => {
+                    const isSelectedPlace = portalState.selectedPlaceId === place.id;
+                    const isShop = place.placeType === 'shopping';
+
+                    return `
+                        <div class="p-3 rounded-xl border transition ${
+                            isSelectedPlace
+                                ? 'border-2 border-yaa-coral bg-yaa-coralSoft/60'
+                                : 'border-yaa-border bg-yaa-bg hover:border-yaa-indigo/40'
+                        }">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center gap-1.5 flex-wrap">
+                                        <span class="text-[9px] font-black uppercase px-1.5 py-0.5 rounded ${
+                                            isShop ? 'bg-yaa-emeraldSoft text-yaa-emerald' : 'bg-yaa-coralSoft text-yaa-coral'
+                                        }">${place.badge}</span>
+                                        <span class="text-[10px] font-bold text-yaa-amber">${place.rating}</span>
+                                        <span class="text-[10px] text-yaa-muted font-medium">• ${place.prepTime}</span>
+                                    </div>
+                                    <h4 class="text-xs font-extrabold text-yaa-indigo mt-1 truncate">${place.name}</h4>
+                                    <p class="text-[10px] text-yaa-muted line-clamp-1">${place.specialty}</p>
+                                </div>
+
+                                <div class="flex flex-col gap-1 shrink-0">
+                                    ${isShop ? `
+                                        <button type="button" onclick="openShopStore('${place.id}')" class="px-2.5 py-1.5 rounded-lg bg-yaa-indigo text-white text-[10px] font-extrabold hover:bg-yaa-indigo/90 transition">
+                                            Open Shop
+                                        </button>
+                                    ` : `
+                                        <button type="button" onclick="selectPlaceFilter('${place.id}')" class="px-2.5 py-1.5 rounded-lg ${
+                                            isSelectedPlace ? 'bg-yaa-coral text-white' : 'bg-white border border-yaa-border text-yaa-indigo hover:border-yaa-coral'
+                                        } text-[10px] font-extrabold transition">
+                                            ${isSelectedPlace ? 'Selected' : 'Select Place'}
+                                        </button>
+                                    `}
+                                    <button type="button" onclick="openSellerChat('${place.id}')" class="px-2.5 py-1.5 rounded-lg bg-yaa-emeraldSoft hover:bg-yaa-emerald hover:text-white text-yaa-emerald border border-yaa-emerald/25 text-[10px] font-extrabold transition flex items-center justify-center gap-1">
+                                        <i class="fa-solid fa-comments text-[9px]"></i>
+                                        <span>Chat Seller</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Render filtered Food Menu Items
+            const resetPlaceBtn = document.getElementById('resetPlaceFilterBtn');
+            const menuHeading = document.getElementById('foodMenuHeading');
+
+            if (portalState.selectedPlaceId) {
+                const chosenPlace = getPlaceById(portalState.selectedPlaceId);
+                menuHeading.textContent = `Menu • ${chosenPlace.name}`;
+                resetPlaceBtn.classList.remove('hidden');
+            } else {
+                menuHeading.textContent = 'Available Dishes & Kitchens';
+                resetPlaceBtn.classList.add('hidden');
+            }
+
+            const filteredFood = FOOD_MENU_ITEMS.filter(item => {
+                const placeMatch = !portalState.selectedPlaceId || item.placeId === portalState.selectedPlaceId;
+                const searchMatch = !q || `${item.name} ${item.vendor} ${item.tag}`.toLowerCase().includes(q);
+                return placeMatch && searchMatch;
+            });
+
+            const countryCode = portalState.customer.countryCode;
+            const foodCatalogEl = document.getElementById('foodCatalogList');
+
+            if (filteredFood.length === 0) {
+                foodCatalogEl.innerHTML = `
+                    <div class="bg-yaa-card p-4 rounded-2xl border border-yaa-border text-center space-y-2">
+                        <p class="text-xs font-bold text-yaa-muted">No dishes match your filter right now.</p>
+                        <button type="button" onclick="openSellerChat('${portalState.selectedPlaceId || 'kitchen_yaago'}')" class="px-3 py-1.5 rounded-xl bg-yaa-indigo text-white text-[11px] font-extrabold">
+                            Ask Seller About Availability
+                        </button>
+                    </div>
+                `;
+            } else {
+                foodCatalogEl.innerHTML = filteredFood.map(item => {
+                    const qty = portalState.foodBasket[item.id] || 0;
+                    const priceVal = convertFromGhs(item.basePriceGhs, countryCode);
+
+                    return `
+                        <div class="bg-yaa-card p-3.5 rounded-2xl border border-yaa-border shadow-xs space-y-2.5">
+                            <div class="flex items-start justify-between gap-2.5">
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center gap-1.5 flex-wrap">
+                                        <span class="text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-yaa-surface text-yaa-indigo">${item.tag}</span>
+                                        <span class="text-[10px] text-yaa-muted font-semibold truncate">${item.vendor}</span>
+                                    </div>
+                                    <h4 class="text-xs font-extrabold text-yaa-ink mt-1 leading-snug">${item.name}</h4>
+                                    <div class="flex items-center gap-2 mt-1">
+                                        <span class="text-xs font-black text-yaa-coral">${formatMoney(priceVal, countryCode)}</span>
+                                        <span class="text-[10px] font-bold text-yaa-emerald">• ${item.availableText}</span>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    ${qty > 0 ? `
+                                        <button type="button" onclick="adjustFoodQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-yaa-surface border border-yaa-border text-yaa-indigo font-black text-xs flex items-center justify-center hover:border-yaa-coral">−</button>
+                                        <span class="w-5 text-center text-xs font-black text-yaa-indigo">${qty}</span>
+                                    ` : ''}
+                                    <button type="button" onclick="adjustFoodQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-yaa-coral text-white font-black text-xs flex items-center justify-center hover:bg-yaa-coralHover shadow-xs">
+                                        <i class="fa-solid fa-plus text-[10px]"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="pt-2 border-t border-yaa-border flex items-center justify-between text-[10px]">
+                                <span class="text-yaa-muted font-medium">Unsure if available?</span>
+                                <button type="button" onclick="askSellerAboutItem('${item.placeId}', '${escapeSingleQuote(item.name)}')" class="font-extrabold text-yaa-indigo hover:text-yaa-coral flex items-center gap-1 transition">
+                                    <i class="fa-solid fa-comment-dots text-yaa-coral"></i>
+                                    <span>Ask if Available</span>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        function adjustFoodQty(itemId, delta) {
+            const next = (portalState.foodBasket[itemId] || 0) + delta;
+            if (next <= 0) {
+                delete portalState.foodBasket[itemId];
+            } else {
+                portalState.foodBasket[itemId] = next;
+            }
+            renderPlacesAndFoodHub();
+            updateFoodBasketSummary();
+        }
+
+        function resetFoodBasket() {
+            portalState.foodBasket = {};
+            renderPlacesAndFoodHub();
+            updateFoodBasketSummary();
+        }
+
+        function updateFoodBasketSummary() {
+            const countryCode = portalState.customer.countryCode;
+            const tier = getTierById(portalState.selectedFoodRiderTierId);
+            const riderFare = getTierFareForDistance(tier.id, 4.5);
+
+            let subtotal = 0;
+            const entries = Object.entries(portalState.foodBasket);
+
+            if (entries.length === 0) {
+                document.getElementById('foodBasketItems').innerHTML = `<p class="text-[11px] text-yaa-muted italic">No items selected yet. Tap + on any meal above.</p>`;
+            } else {
+                document.getElementById('foodBasketItems').innerHTML = entries.map(([id, qty]) => {
+                    const item = FOOD_MENU_ITEMS.find(m => m.id === id);
+                    const linePrice = convertFromGhs(item.basePriceGhs, countryCode) * qty;
+                    subtotal += linePrice;
+                    return `
+                        <div class="flex justify-between text-yaa-ink font-semibold">
+                            <span class="truncate pr-2">${qty}x ${item.name}</span>
+                            <span class="font-extrabold text-yaa-indigo shrink-0">${formatMoney(linePrice, countryCode)}</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const total = subtotal > 0 ? subtotal + riderFare : 0;
+            document.getElementById('foodSubtotalText').textContent = formatMoney(subtotal, countryCode);
+            document.getElementById('foodRiderFeeLabel').textContent = `Rider Fare (${tier.name})`;
+            document.getElementById('foodRiderFeeText').textContent = formatMoney(riderFare, countryCode);
+            document.getElementById('foodTotalText').textContent = formatMoney(total, countryCode);
+        }
+
+        function submitFoodOrder() {
+            const entries = Object.entries(portalState.foodBasket);
+            if (entries.length === 0) {
+                showToast('Please add at least one food item to your order.');
+                return;
+            }
+
+            const countryCode = portalState.customer.countryCode;
+            const tier = getTierById(portalState.selectedFoodRiderTierId);
+            const riderFare = getTierFareForDistance(tier.id, 4.5);
+
+            let subtotal = 0;
+            const names = entries.map(([id, qty]) => {
+                const m = FOOD_MENU_ITEMS.find(item => item.id === id);
+                subtotal += convertFromGhs(m.basePriceGhs, countryCode) * qty;
+                return `${qty}x ${m.name.split('&')[0].trim()}`;
+            });
+
+            const newId = 'YG-' + Math.floor(8100 + Math.random() * 1899);
+            const newShipment = {
+                id: newId,
+                kind: 'food',
+                title: names.join(', '),
+                subtitle: `Kitchen → ${portalState.customer.deliveryCity}`,
+                riderTierId: tier.id,
+                riderName: `${tier.name} Rider`,
+                paymentSummary: getActivePaymentLabel(),
+                totalFormatted: formatMoney(subtotal + riderFare, countryCode),
+                progress: 12,
+                status: 'Rider Assigned',
+                p1: { x: 70, y: 150, label: 'Kitchen' },
+                p2: { x: 325, y: 55, label: 'You' }
+            };
+
+            portalState.shipments.unshift(newShipment);
+            portalState.selectedOrderId = newId;
+            portalState.autoMoveRider = true;
+            resetFoodBasket();
+            switchCustomerWorkspace('track');
+            showToast(`Food order ${newId} placed with ${tier.name} rider!`);
+        }
+
+        // =====================================================================
+        // 5. SHOPPING PLACES & MARKETPLACE CATALOG
+        // =====================================================================
+        function openShopStore(placeId) {
+            portalState.selectedShopStoreId = placeId;
+            switchCustomerWorkspace('shop');
+        }
+
+        function handleShopSearch(val) {
+            portalState.shopSearchQuery = val.trim().toLowerCase();
+            renderShoppingHub();
+        }
+
+        function selectShopStoreFilter(storeId) {
+            portalState.selectedShopStoreId = storeId;
+            renderShoppingHub();
+        }
+
+        function renderShoppingHub() {
+            const stores = VENDOR_PLACES.filter(p => p.placeType === 'shopping');
+            const strip = document.getElementById('shoppingStoresStrip');
+
+            strip.innerHTML = [
+                `<button type="button" onclick="selectShopStoreFilter('all')" class="px-3 py-1.5 rounded-xl text-[10px] font-extrabold shrink-0 transition ${
+                    portalState.selectedShopStoreId === 'all'
+                        ? 'bg-yaa-indigo text-white'
+                        : 'bg-yaa-surface text-yaa-indigo border border-yaa-border'
+                }">All Shops</button>`,
+                ...stores.map(st => `
+                    <button type="button" onclick="selectShopStoreFilter('${st.id}')" class="px-3 py-1.5 rounded-xl text-[10px] font-extrabold shrink-0 transition ${
+                        portalState.selectedShopStoreId === st.id
+                            ? 'bg-yaa-coral text-white'
+                            : 'bg-yaa-surface text-yaa-indigo border border-yaa-border'
+                    }">${st.name.split('&')[0].trim()}</button>
+                `)
+            ].join('');
+
+            const q = portalState.shopSearchQuery;
+            const filteredItems = SHOP_CATALOG_ITEMS.filter(item => {
+                const storeMatch = portalState.selectedShopStoreId === 'all' || item.placeId === portalState.selectedShopStoreId;
+                const qMatch = !q || `${item.name} ${item.storeName} ${item.category}`.toLowerCase().includes(q);
+                return storeMatch && qMatch;
+            });
+
+            const countryCode = portalState.customer.countryCode;
+            const listEl = document.getElementById('shopCatalogList');
+
+            if (filteredItems.length === 0) {
+                listEl.innerHTML = `
+                    <div class="bg-yaa-card p-4 rounded-2xl border border-yaa-border text-center space-y-2">
+                        <p class="text-xs font-bold text-yaa-muted">No shopping products match your search.</p>
+                        <button type="button" onclick="openSellerChat('shop_market')" class="px-3 py-1.5 rounded-xl bg-yaa-indigo text-white text-[11px] font-extrabold">
+                            Chat Shop to Check Stock
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = filteredItems.map(item => {
+                const qty = portalState.shopBasket[item.id] || 0;
+                const priceVal = convertFromGhs(item.basePriceGhs, countryCode);
+
+                return `
+                    <div class="bg-yaa-card p-3.5 rounded-2xl border border-yaa-border shadow-xs space-y-2.5">
+                        <div class="flex items-start justify-between gap-2.5">
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-yaa-emeraldSoft text-yaa-emerald">${item.category}</span>
+                                    <span class="text-[10px] text-yaa-muted font-semibold truncate">${item.storeName}</span>
+                                </div>
+                                <h4 class="text-xs font-extrabold text-yaa-ink mt-1 leading-snug">${item.name}</h4>
+                                <div class="flex items-center gap-2 mt-1">
+                                    <span class="text-xs font-black text-yaa-coral">${formatMoney(priceVal, countryCode)}</span>
+                                    <span class="text-[10px] font-bold text-yaa-indigo">• ${item.stockStatus}</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                ${qty > 0 ? `
+                                    <button type="button" onclick="adjustShopQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-yaa-surface border border-yaa-border text-yaa-indigo font-black text-xs flex items-center justify-center hover:border-yaa-coral">−</button>
+                                    <span class="w-5 text-center text-xs font-black text-yaa-indigo">${qty}</span>
+                                ` : ''}
+                                <button type="button" onclick="adjustShopQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-yaa-indigo text-white font-black text-xs flex items-center justify-center hover:bg-yaa-indigo/90 shadow-xs">
+                                    <i class="fa-solid fa-plus text-[10px]"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 border-t border-yaa-border flex items-center justify-between text-[10px]">
+                            <span class="text-yaa-muted font-medium">Check product availability with shop</span>
+                            <button type="button" onclick="askSellerAboutItem('${item.placeId}', '${escapeSingleQuote(item.name)}')" class="font-extrabold text-yaa-coral hover:underline flex items-center gap-1 transition">
+                                <i class="fa-solid fa-comments"></i>
+                                <span>Chat Shop</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function adjustShopQty(itemId, delta) {
+            const next = (portalState.shopBasket[itemId] || 0) + delta;
+            if (next <= 0) {
+                delete portalState.shopBasket[itemId];
+            } else {
+                portalState.shopBasket[itemId] = next;
+            }
+            renderShoppingHub();
+            updateShopBasketSummary();
+        }
+
+        function resetShopBasket() {
+            portalState.shopBasket = {};
+            renderShoppingHub();
+            updateShopBasketSummary();
+        }
+
+        function updateShopBasketSummary() {
+            const countryCode = portalState.customer.countryCode;
+            const tier = getTierById(portalState.selectedShopRiderTierId);
+            const riderFare = getTierFareForDistance(tier.id, 5.0);
+
+            let subtotal = 0;
+            const entries = Object.entries(portalState.shopBasket);
+
+            if (entries.length === 0) {
+                document.getElementById('shopBasketItems').innerHTML = `<p class="text-[11px] text-yaa-muted italic">Your shopping bag is empty. Tap + on any item above.</p>`;
+            } else {
+                document.getElementById('shopBasketItems').innerHTML = entries.map(([id, qty]) => {
+                    const item = SHOP_CATALOG_ITEMS.find(s => s.id === id);
+                    const linePrice = convertFromGhs(item.basePriceGhs, countryCode) * qty;
+                    subtotal += linePrice;
+                    return `
+                        <div class="flex justify-between text-yaa-ink font-semibold">
+                            <span class="truncate pr-2">${qty}x ${item.name}</span>
+                            <span class="font-extrabold text-yaa-indigo shrink-0">${formatMoney(linePrice, countryCode)}</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const total = subtotal > 0 ? subtotal + riderFare : 0;
+            document.getElementById('shopSubtotalText').textContent = formatMoney(subtotal, countryCode);
+            document.getElementById('shopRiderFeeLabel').textContent = `Rider Fare (${tier.name})`;
+            document.getElementById('shopRiderFeeText').textContent = formatMoney(riderFare, countryCode);
+            document.getElementById('shopTotalText').textContent = formatMoney(total, countryCode);
+        }
+
+        function submitShoppingOrder() {
+            const entries = Object.entries(portalState.shopBasket);
+            if (entries.length === 0) {
+                showToast('Please add at least one shopping item to your bag.');
+                return;
+            }
+
+            const countryCode = portalState.customer.countryCode;
+            const tier = getTierById(portalState.selectedShopRiderTierId);
+            const riderFare = getTierFareForDistance(tier.id, 5.0);
+
+            let subtotal = 0;
+            const summaryNames = entries.map(([id, qty]) => {
+                const s = SHOP_CATALOG_ITEMS.find(item => item.id === id);
+                subtotal += convertFromGhs(s.basePriceGhs, countryCode) * qty;
+                return `${qty}x ${s.name}`;
+            });
+
+            const newId = 'SH-' + Math.floor(5100 + Math.random() * 4899);
+            const newShipment = {
+                id: newId,
+                kind: 'shopping',
+                title: `Shop: ${summaryNames.join(', ')}`,
+                subtitle: `Marketplace → ${portalState.customer.deliveryCity}`,
+                riderTierId: tier.id,
+                riderName: `${tier.name} Shopper Rider`,
+                paymentSummary: getActivePaymentLabel(),
+                totalFormatted: formatMoney(subtotal + riderFare, countryCode),
+                progress: 14,
+                status: 'Packed & En Route',
+                p1: { x: 75, y: 70, label: 'Shop Hub' },
+                p2: { x: 325, y: 145, label: 'You' }
+            };
+
+            portalState.shipments.unshift(newShipment);
+            portalState.selectedOrderId = newId;
+            portalState.autoMoveRider = true;
+            resetShopBasket();
+            switchCustomerWorkspace('track');
+            showToast(`Shopping order ${newId} placed with ${tier.name} rider!`);
+        }
+
+        // =====================================================================
+        // 6. SEND PACKAGE WORKFLOW
+        // =====================================================================
+        function getSendDistanceKm() {
+            const p = (document.getElementById('sendPickupInput')?.value || '').trim().length;
+            const d = (document.getElementById('sendDropoffInput')?.value || '').trim().length;
+            const delta = Math.abs(p - d);
+            return +(4.2 + (delta % 9) * 0.85).toFixed(1);
+        }
+
+        function updateSendFarePreview() {
+            const dist = getSendDistanceKm();
+            const tier = getTierById(portalState.selectedSendRiderTierId);
+            const fare = getTierFareForDistance(tier.id, dist);
+
+            const distEl = document.getElementById('sendDistanceReadout');
+            const summaryEl = document.getElementById('sendSelectedTierSummary');
+            const totalEl = document.getElementById('sendFareTotalText');
+
+            if (distEl) distEl.textContent = `${dist} km`;
+            if (summaryEl) summaryEl.textContent = `${tier.name} (${tier.priceBadge})`;
+            if (totalEl) totalEl.textContent = formatMoney(fare, portalState.customer.countryCode);
+        }
+
+        function submitSendPackage() {
+            const pickup = document.getElementById('sendPickupInput').value.trim() || 'Pickup Point';
+            const dropoff = document.getElementById('sendDropoffInput').value.trim() || 'Drop-off Point';
+            const itemDesc = document.getElementById('sendItemDescInput').value.trim() || 'Parcel';
+            const dist = getSendDistanceKm();
+            const tier = getTierById(portalState.selectedSendRiderTierId);
+            const fare = getTierFareForDistance(tier.id, dist);
+
+            const newId = 'YG-' + Math.floor(8100 + Math.random() * 1899);
+            const newShipment = {
+                id: newId,
+                kind: 'sent',
+                title: `Sent: ${itemDesc}`,
+                subtitle: `${pickup} → ${dropoff}`,
+                riderTierId: tier.id,
+                riderName: `${tier.name} Courier`,
+                paymentSummary: getActivePaymentLabel(),
+                totalFormatted: formatMoney(fare, portalState.customer.countryCode),
+                progress: 15,
+                status: 'Package Picked Up',
+                p1: { x: 75, y: 65, label: 'Pickup' },
+                p2: { x: 325, y: 145, label: 'Drop-off' }
+            };
+
+            portalState.shipments.unshift(newShipment);
+            portalState.selectedOrderId = newId;
+            portalState.autoMoveRider = true;
+            switchCustomerWorkspace('track');
+            showToast(`Package ${newId} dispatched via ${tier.name}!`);
+        }
+
+        function simulateIncomingPackage() {
+            const countryCode = portalState.customer.countryCode;
+            const tier = RIDER_TIERS_ORDERED[Math.floor(Math.random() * RIDER_TIERS_ORDERED.length)];
+            const fare = getTierFareForDistance(tier.id, 5.2);
+            const newId = 'IN-' + Math.floor(300 + Math.random() * 699);
+
+            const incoming = {
+                id: newId,
+                kind: 'incoming',
+                title: 'Incoming Package to You',
+                subtitle: `Sender Hub → ${portalState.customer.deliveryCity}`,
+                riderTierId: tier.id,
+                riderName: `Incoming ${tier.name} Rider`,
+                paymentSummary: getActivePaymentLabel(),
+                totalFormatted: formatMoney(fare, countryCode),
+                progress: 45,
+                status: 'Incoming Rider On Way',
+                p1: { x: 65, y: 145, label: 'Sender Hub' },
+                p2: { x: 330, y: 65, label: 'Your Pin' }
+            };
+
+            portalState.shipments.unshift(incoming);
+            portalState.selectedOrderId = newId;
+            portalState.autoMoveRider = true;
+            renderTrackingView();
+            showToast(`Incoming package ${newId} is now live on your map!`);
+        }
+
+        // =====================================================================
+        // 7. CUSTOMER-TO-SELLER / MARKETPLACE AVAILABILITY CHAT
+        // =====================================================================
+        function openSellerChat(sellerId) {
+            if (!portalState.authenticated) return;
+            if (sellerId && portalState.chatThreads[sellerId]) {
+                portalState.activeChatSellerId = sellerId;
+            }
+            portalState.chatOpen = true;
+            portalState.unreadChatCount = 0;
+            updateChatBadgeUi();
+            document.getElementById('sellerChatDrawer').classList.remove('hidden');
+            renderSellerChatDrawer();
+        }
+
+        function closeSellerChat() {
+            portalState.chatOpen = false;
+            document.getElementById('sellerChatDrawer').classList.add('hidden');
+        }
+
+        function switchChatSeller(sellerId) {
+            portalState.activeChatSellerId = sellerId;
+            renderSellerChatDrawer();
+        }
+
+        function askSellerAboutItem(sellerId, itemName) {
+            openSellerChat(sellerId);
+            const question = `Hello! Is "${itemName}" available right now in your shop/kitchen?`;
+            sendCustomerMessageToSeller(sellerId, question);
+        }
+
+        function handleSendChatMessage(event) {
+            event.preventDefault();
+            const input = document.getElementById('sellerChatInput');
+            const text = input.value.trim();
+            if (!text) return;
+            input.value = '';
+            sendCustomerMessageToSeller(portalState.activeChatSellerId, text);
+        }
+
+        function sendCustomerMessageToSeller(sellerId, text) {
+            const place = getPlaceById(sellerId);
+            if (!portalState.chatThreads[sellerId]) {
+                portalState.chatThreads[sellerId] = [];
+            }
+
+            portalState.chatThreads[sellerId].push({
+                sender: 'customer',
+                text,
+                time: 'Just now'
+            });
+
+            renderSellerChatDrawer();
+
+            // Generate a helpful, realistic seller/marketplace reply confirming availability & next steps
+            const lower = text.toLowerCase();
+            let reply = `Yes, we are open right now! ${place.sampleStockNote} You can add items directly to your order or ask about any specific product.`;
+
+            if (lower.includes('price') || lower.includes('cost') || lower.includes('how much')) {
+                reply = `All prices automatically convert to your selected West African currency (${getCountryByCode(portalState.customer.countryCode).currency}), plus your chosen Bicycle, Okada, or Fast rider tier.`;
+            } else if (lower.includes('delivery') || lower.includes('rider') || lower.includes('fast')) {
+                reply = `We dispatch quickly via Bicycle (cheapest), Okada (mid tier), or Fast (priority express) to ${portalState.customer.deliveryCity}.`;
+            } else if (lower.includes('available') || lower.includes('stock') || lower.includes('have')) {
+                reply = `Confirmed! ${place.sampleStockNote} Let me know what quantity you need.`;
+            }
+
+            setTimeout(() => {
+                portalState.chatThreads[sellerId].push({
+                    sender: 'seller',
+                    text: reply,
+                    time: 'Reply'
+                });
+                if (portalState.chatOpen && portalState.activeChatSellerId === sellerId) {
+                    renderSellerChatDrawer();
+                } else {
+                    portalState.unreadChatCount += 1;
+                    updateChatBadgeUi();
+                }
+            }, 350);
+        }
+
+        function renderSellerChatDrawer() {
+            const place = getPlaceById(portalState.activeChatSellerId);
+            document.getElementById('chatSellerTitle').textContent = place.name;
+            document.getElementById('chatSellerSubtitle').textContent = `${place.badge} • ${place.specialty}`;
+            document.getElementById('chatSellerIcon').className = `${place.icon} text-sm`;
+
+            // Seller tabs
+            const tabsEl = document.getElementById('chatSellerTabs');
+            tabsEl.innerHTML = VENDOR_PLACES.map(p => {
+                const active = p.id === portalState.activeChatSellerId;
+                return `
+                    <button type="button" onclick="switchChatSeller('${p.id}')" class="px-2.5 py-1.5 rounded-xl text-[10px] font-extrabold shrink-0 transition ${
+                        active
+                            ? 'bg-yaa-coral text-white'
+                            : 'bg-white text-yaa-indigo border border-yaa-border hover:border-yaa-coral'
+                    }">${p.name.split('&')[0].trim()}</button>
+                `;
+            }).join('');
+
+            // Quick availability question chips tailored to whether it's a food place or shopping place
+            const chipsEl = document.getElementById('quickAvailabilityChips');
+            const quickPrompts = place.placeType === 'shopping'
+                ? [
+                    'Is this product in stock today?',
+                    'Do you have multiple units available?',
+                    'Can you deliver via Bicycle or Okada?'
+                ]
+                : [
+                    'Is this food available right now?',
+                    'How fresh is today’s batch?',
+                    'Can you add extra spicy sauce?'
+                ];
+
+            chipsEl.innerHTML = quickPrompts.map(qText => `
+                <button type="button" onclick="sendCustomerMessageToSeller('${place.id}', '${escapeSingleQuote(qText)}')" class="px-2.5 py-1 rounded-full bg-white hover:bg-yaa-coralSoft border border-yaa-border hover:border-yaa-coral text-[10px] font-bold text-yaa-indigo shrink-0 transition">
+                    ${qText}
+                </button>
+            `).join('');
+
+            // Messages feed
+            const msgsEl = document.getElementById('sellerChatMessages');
+            const thread = portalState.chatThreads[place.id] || [];
+            msgsEl.innerHTML = thread.map(msg => {
+                const isCustomer = msg.sender === 'customer';
+                return `
+                    <div class="flex flex-col ${isCustomer ? 'items-end' : 'items-start'}">
+                        <div class="max-w-[82%] px-3 py-2 rounded-2xl text-xs font-medium leading-relaxed shadow-2xs ${
+                            isCustomer
+                                ? 'bg-yaa-coral text-white rounded-br-sm'
+                                : 'bg-white text-yaa-ink border border-yaa-border rounded-bl-sm'
+                        }">${escapeHtml(msg.text)}</div>
+                        <span class="text-[9px] text-yaa-muted font-semibold mt-0.5 px-1">${msg.time}</span>
+                    </div>
+                `;
+            }).join('');
+            msgsEl.scrollTop = msgsEl.scrollHeight;
+        }
+
+        function updateChatBadgeUi() {
+            const badge = document.getElementById('headerChatBadge');
+            if (!badge) return;
+            if (portalState.unreadChatCount > 0) {
+                badge.textContent = portalState.unreadChatCount;
+                badge.classList.remove('hidden');
+                badge.classList.add('inline-flex');
+            } else {
+                badge.classList.add('hidden');
+                badge.classList.remove('inline-flex');
+            }
+        }
+
+        // =====================================================================
+        // 8. INTERACTIVE LIVE TRACKING MAP & SHIPMENT CONTROLS
+        // =====================================================================
+        function getSelectedShipment() {
+            if (portalState.shipments.length === 0) return null;
+            let found = portalState.shipments.find(s => s.id === portalState.selectedOrderId);
+            if (!found) {
+                found = portalState.shipments[0];
+                portalState.selectedOrderId = found.id;
+            }
+            return found;
+        }
+
+        function renderTrackingView() {
+            const tabsContainer = document.getElementById('trackingOrderTabs');
+            const shipmentsList = document.getElementById('customerShipmentsList');
+            const activeDot = document.getElementById('activeTrackDot');
+
+            const hasActive = portalState.shipments.some(s => s.progress < 100);
+            activeDot.classList.toggle('hidden', !hasActive);
+
+            tabsContainer.innerHTML = portalState.shipments.map(s => {
+                const selected = s.id === portalState.selectedOrderId;
+                const badgeIcon = s.kind === 'food'
+                    ? 'fa-bowl-food'
+                    : (s.kind === 'shopping'
+                        ? 'fa-bag-shopping'
+                        : (s.kind === 'incoming' ? 'fa-box-open' : 'fa-paper-plane'));
+                return `
+                    <button type="button" onclick="selectTrackedShipment('${s.id}')" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold flex items-center gap-1.5 shrink-0 transition ${
+                        selected
+                            ? 'bg-yaa-coral text-white shadow-xs'
+                            : 'bg-yaa-surface text-yaa-indigo border border-yaa-border hover:border-yaa-coral'
+                    }">
+                        <i class="fa-solid ${badgeIcon} text-[10px]"></i>
+                        <span>${s.id}</span>
+                        <span class="opacity-80 text-[10px]">${Math.round(s.progress)}%</span>
+                    </button>
+                `;
+            }).join('');
+
+            const current = getSelectedShipment();
+            if (current) {
+                const tier = getTierById(current.riderTierId);
+                const pct = Math.round(current.progress);
+                const etaMins = pct >= 100 ? 'Arrived' : `${Math.max(1, Math.ceil(((100 - pct) / 100) * 14))}m`;
+
+                document.getElementById('mapOrderTitle').textContent = `${current.id} • ${current.kind.toUpperCase()}`;
+                document.getElementById('mapEtaBadge').textContent = pct >= 100 ? 'DELIVERED' : `ETA ${etaMins}`;
+                document.getElementById('mapProgressBadge').textContent = `${pct}%`;
+                document.getElementById('mapRiderIconBadge').innerHTML = `<i class="${tier.icon} text-xs"></i>`;
+                document.getElementById('mapRiderStatusText').textContent = `${current.riderName} • ${current.status}`;
+                document.getElementById('mapRouteCoordsText').textContent = current.subtitle;
+                document.getElementById('mapTierPill').textContent = tier.name.toUpperCase();
+                document.getElementById('trackStageLabel').textContent = `STATUS: ${current.status.toUpperCase()}`;
+                document.getElementById('trackPaymentSummary').textContent = `${current.paymentSummary} • ${current.totalFormatted}`;
+                document.getElementById('trackProgressSlider').value = pct;
+            }
+
+            syncAutoPlayButtonUi();
+
+            shipmentsList.innerHTML = portalState.shipments.map(s => {
+                const tier = getTierById(s.riderTierId);
+                const kindLabel = s.kind === 'food'
+                    ? 'FOOD ORDER'
+                    : (s.kind === 'shopping'
+                        ? 'SHOPPING ORDER'
+                        : (s.kind === 'incoming' ? 'INCOMING PACKAGE' : 'SENT PACKAGE'));
+                const kindBadgeClass = s.kind === 'incoming'
+                    ? 'bg-yaa-emeraldSoft text-yaa-emerald'
+                    : (s.kind === 'shopping'
+                        ? 'bg-yaa-surface text-yaa-indigo'
+                        : 'bg-yaa-coralSoft text-yaa-coral');
+
+                return `
+                    <div onclick="selectTrackedShipment('${s.id}')" class="bg-yaa-card p-3.5 rounded-2xl border cursor-pointer transition shadow-xs space-y-2 ${
+                        s.id === portalState.selectedOrderId ? 'border-2 border-yaa-coral' : 'border-yaa-border hover:border-yaa-indigo/40'
+                    }">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="text-[9px] font-black uppercase px-2 py-0.5 rounded ${kindBadgeClass}">${kindLabel}</span>
+                                <span class="text-xs font-extrabold text-yaa-indigo">${s.id}</span>
+                            </div>
+                            <span class="text-xs font-black text-yaa-indigo">${s.totalFormatted}</span>
+                        </div>
+                        <p class="text-xs font-bold text-yaa-ink truncate">${s.title}</p>
+                        <div class="flex items-center justify-between text-[10px] text-yaa-muted font-semibold">
+                            <span><i class="${tier.icon} text-yaa-coral mr-1"></i>${tier.name} • ${s.status}</span>
+                            <span class="font-extrabold text-yaa-coral">${Math.round(s.progress)}%</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function selectTrackedShipment(orderId) {
+            portalState.selectedOrderId = orderId;
+            resetMapView();
+            renderTrackingView();
+        }
+
+        function scrubTrackingProgress(val) {
+            const current = getSelectedShipment();
+            if (!current) return;
+            current.progress = Math.max(0, Math.min(100, Number(val)));
+            updateShipmentStatusFromProgress(current);
+            renderTrackingView();
+        }
+
+        function stepTrackingForward(delta) {
+            const current = getSelectedShipment();
+            if (!current) return;
+            current.progress = Math.max(0, Math.min(100, current.progress + delta));
+            updateShipmentStatusFromProgress(current);
+            renderTrackingView();
+        }
+
+        function markSelectedOrderReceived() {
+            const current = getSelectedShipment();
+            if (!current) return;
+            current.progress = 100;
+            current.status = 'Received & Completed';
+            portalState.autoMoveRider = false;
+            renderTrackingView();
+            showToast(`Confirmed receipt for ${current.id}!`);
+        }
+
+        function updateShipmentStatusFromProgress(shipment) {
+            if (shipment.progress >= 100) {
+                shipment.progress = 100;
+                shipment.status = 'Delivered / Received';
+            } else if (shipment.progress >= 70) {
+                shipment.status = 'Arriving at Drop-off';
+            } else if (shipment.progress >= 30) {
+                shipment.status = 'Rider En Route';
+            } else {
+                shipment.status = 'Dispatching Rider';
+            }
+        }
+
+        function toggleAutoTrackSimulation() {
+            portalState.autoMoveRider = !portalState.autoMoveRider;
+            syncAutoPlayButtonUi();
+        }
+
+        function syncAutoPlayButtonUi() {
+            const icon = document.getElementById('autoPlayIcon');
+            const label = document.getElementById('autoPlayLabel');
+            if (!icon || !label) return;
+            if (portalState.autoMoveRider) {
+                icon.className = 'fa-solid fa-pause';
+                label.textContent = 'Live Move';
+            } else {
+                icon.className = 'fa-solid fa-play';
+                label.textContent = 'Resume';
+            }
+        }
+
+        function adjustMapZoom(delta) {
+            portalState.mapZoom = Math.max(0.8, Math.min(1.8, +(portalState.mapZoom + delta).toFixed(2)));
+        }
+
+        function resetMapView() {
+            portalState.mapZoom = 1.0;
+            portalState.mapPanX = 0;
+            portalState.mapPanY = 0;
+        }
+
+        // =====================================================================
+        // CUSTOM HTML5 CANVAS RADAR / ROUTE TRACKER LOOP
+        // =====================================================================
+        let lastFrameTime = 0;
+        let lastUiSyncTime = 0;
+
+        function drawTrackingCanvasLoop(now) {
+            if (!lastFrameTime) lastFrameTime = now;
+            const dt = Math.min(0.08, (now - lastFrameTime) / 1000);
+            lastFrameTime = now;
+
+            if (portalState.authenticated && portalState.activeWorkspace === 'track' && portalState.autoMoveRider) {
+                const current = getSelectedShipment();
+                if (current && current.progress < 100) {
+                    const tier = getTierById(current.riderTierId);
+                    current.progress = Math.min(100, current.progress + dt * 2.4 * tier.speedFactor);
+                    updateShipmentStatusFromProgress(current);
+
+                    if (now - lastUiSyncTime > 450) {
+                        lastUiSyncTime = now;
+                        renderTrackingView();
+                    }
+                }
+            }
+
+            const canvas = document.getElementById('liveTrackingCanvas');
+            if (canvas && canvas.parentElement && canvas.offsetParent !== null) {
+                const dpr = window.devicePixelRatio || 1;
+                const w = canvas.parentElement.clientWidth;
+                const h = canvas.parentElement.clientHeight;
+                if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+                    canvas.width = w * dpr;
+                    canvas.height = h * dpr;
+                }
+
+                const ctx = canvas.getContext('2d');
+                ctx.save();
+                ctx.scale(dpr, dpr);
+
+                ctx.fillStyle = '#0F172A';
+                ctx.fillRect(0, 0, w, h);
+
+                ctx.translate(w / 2 + portalState.mapPanX, h / 2 + portalState.mapPanY);
+                ctx.scale(portalState.mapZoom, portalState.mapZoom);
+                ctx.translate(-w / 2, -h / 2);
+
+                const sx = w / 400;
+                const sy = h / 224;
+
+                ctx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
+                ctx.lineWidth = 1;
+                for (let gx = 0; gx <= 400; gx += 40) {
+                    ctx.beginPath();
+                    ctx.moveTo(gx * sx, 0);
+                    ctx.lineTo(gx * sx, h);
+                    ctx.stroke();
+                }
+                for (let gy = 0; gy <= 224; gy += 36) {
+                    ctx.beginPath();
+                    ctx.moveTo(0, gy * sy);
+                    ctx.lineTo(w, gy * sy);
+                    ctx.stroke();
+                }
+
+                ctx.strokeStyle = 'rgba(226, 232, 240, 0.14)';
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.moveTo(20 * sx, 160 * sy);
+                ctx.lineTo(200 * sx, 105 * sy);
+                ctx.lineTo(380 * sx, 65 * sy);
+                ctx.moveTo(110 * sx, 30 * sy);
+                ctx.lineTo(220 * sx, 120 * sy);
+                ctx.lineTo(340 * sx, 185 * sy);
+                ctx.stroke();
+
+                const ship = getSelectedShipment();
+                if (ship) {
+                    const x1 = ship.p1.x * sx;
+                    const y1 = ship.p1.y * sy;
+                    const x2 = ship.p2.x * sx;
+                    const y2 = ship.p2.y * sy;
+                    const cx = ((x1 + x2) / 2);
+                    const cy = ((y1 + y2) / 2) - 34 * sy;
+
+                    ctx.beginPath();
+                    ctx.moveTo(x1, y1);
+                    ctx.quadraticCurveTo(cx, cy, x2, y2);
+                    ctx.strokeStyle = 'rgba(255, 77, 45, 0.25)';
+                    ctx.lineWidth = 9;
+                    ctx.lineCap = 'round';
+                    ctx.stroke();
+
+                    ctx.beginPath();
+                    ctx.moveTo(x1, y1);
+                    ctx.quadraticCurveTo(cx, cy, x2, y2);
+                    ctx.strokeStyle = '#FF4D2D';
+                    ctx.lineWidth = 3;
+                    ctx.setLineDash([7, 5]);
+                    ctx.lineDashOffset = -(now / 35) % 12;
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+
+                    ctx.fillStyle = '#FDE047';
+                    ctx.beginPath();
+                    ctx.arc(x1, y1, 6, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.font = '700 10px Inter, sans-serif';
+                    ctx.fillText(ship.p1.label, x1 - 12, y1 + 16);
+
+                    ctx.fillStyle = '#10B981';
+                    ctx.beginPath();
+                    ctx.arc(x2, y2, 6.5, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.fillText(ship.p2.label, x2 - 14, y2 + 16);
+
+                    const t = Math.max(0, Math.min(1, ship.progress / 100));
+                    const rx = (1 - t) * (1 - t) * x1 + 2 * (1 - t) * t * cx + t * t * x2;
+                    const ry = (1 - t) * (1 - t) * y1 + 2 * (1 - t) * t * cy + t * t * y2;
+
+                    const pulseRadius = 10 + ((now / 50) % 14);
+                    ctx.strokeStyle = `rgba(255, 77, 45, ${Math.max(0, 0.7 - (pulseRadius - 10) / 20)})`;
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.arc(rx, ry, pulseRadius, 0, Math.PI * 2);
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#FF4D2D';
+                    ctx.beginPath();
+                    ctx.arc(rx, ry, 8, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.strokeStyle = '#FFFFFF';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                }
+
+                ctx.restore();
+            }
+
+            requestAnimationFrame(drawTrackingCanvasLoop);
+        }
+
+        // =====================================================================
+        // STRING ESCAPING & TOAST HELPERS
+        // =====================================================================
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function escapeSingleQuote(str) {
+            return String(str).replace(/'/g, "\\'");
+        }
+
+        let toastTimeout;
+        function showToast(msg) {
+            const banner = document.getElementById('portalToast');
+            document.getElementById('portalToastMessage').textContent = msg;
+            banner.classList.remove('opacity-0', '-translate-y-2');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                banner.classList.add('opacity-0', '-translate-y-2');
+            }, 2600);
+        }
+
+        window.addEventListener('DOMContentLoaded', initPortal);
+    </script>
+</body>
+</html>
